@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: finans-dedektifleri
+    runtime: static
+    buildCommand: echo "Statik site, derleme gerekmiyor"
+    staticPublishPath: .

@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142B4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Finans Dedektifleri: Paranı tanı, bütçeni planla, geleceğini düşün! Ortaokul öğrencileri için finansal okuryazarlık oyunu.">
+<title>FİNANS DEDEKTİFLERİ</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
+<style>
+/* =========================================================
+   FİNANS DEDEKTİFLERİ - Stil Dosyamız
+   Renklerimizi en başta tanımladık, böylece her ekranda aynı renkleri kullanıyoruz.
+   ========================================================= */
+:root{
+  --lacivert:#142B4A;
+  --turkuaz:#22C7B8;
+  --acik-mavi:#E8F5FF;
+  --sari:#FFD166;
+  --yesil:#57C785;
+  --beyaz:#FFFFFF;
+  --zemin:#F4F8FC;
+  --kirmizi:#EF6F6C;
+  --gri:#6B7C93;
+  --golge:0 4px 14px rgba(20,43,74,.09);
+  --kose:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Nunito","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--zemin);color:var(--lacivert);
+  font-size:17px;line-height:1.45;
+}
+button,input{font-family:inherit}
+.uygulama{max-width:480px;margin:0 auto;min-height:100vh;padding:0 14px 100px;position:relative}
+
+/* Ekranlar: sadece "aktif" olan görünür */
+.ekran{display:none;animation:belir .25s ease}
+.ekran.aktif{display:block}
+@keyframes belir{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Kartlar */
+.kart{background:var(--beyaz);border-radius:var(--kose);box-shadow:var(--golge);padding:16px;margin:12px 0}
+.kart h3{font-size:19px;margin-bottom:6px}
+.kart.tamam{border:2px solid var(--yesil)}
+.kucuk{font-size:14px;color:var(--gri)}
+.ortala{text-align:center}
+
+/* Butonlar */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:none;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:800;
+  cursor:pointer;background:var(--turkuaz);color:var(--beyaz);
+  min-height:52px;transition:transform .1s, filter .15s;width:100%;
+}
+.btn:active{transform:scale(.97)}
+.btn:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-lacivert{background:var(--lacivert)}
+.btn-sari{background:var(--sari);color:var(--lacivert)}
+.btn-yesil{background:var(--yesil)}
+.btn-kirmizi{background:var(--kirmizi)}
+.btn-cizgi{background:var(--beyaz);color:var(--lacivert);border:2px solid var(--acik-mavi)}
+.btn-kucuk{min-height:40px;padding:8px 12px;font-size:15px;width:auto}
+.iki-buton{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.buton-grup{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* Üst bar (alt ekranlarda) */
+.ust-bar{
+  position:sticky;top:0;z-index:20;background:var(--zemin);
+  display:flex;align-items:center;gap:8px;padding:12px 0 8px;
+}
+.ust-bar h2{font-size:18px;flex:1;line-height:1.2}
+.geri-btn{border:none;background:var(--lacivert);color:#fff;border-radius:12px;padding:10px 12px;font-weight:800;font-size:15px;cursor:pointer}
+.mini-chips{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+.chip{background:var(--beyaz);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700;box-shadow:var(--golge);white-space:nowrap}
+
+/* Rozetler */
+.rozet{display:inline-block;background:var(--lacivert);color:#fff;border-radius:20px;padding:4px 12px;font-size:14px;font-weight:800}
+.rozet.acik{background:var(--acik-mavi);color:var(--lacivert)}
+.rozet.yesil{background:var(--yesil)}
+.rozet.sari{background:var(--sari);color:var(--lacivert)}
+.satir-arasi{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* İlerleme çubuğu: dış kutu açık mavi, iç kutu turkuaz */
+.ilerleme{margin:10px 0}
+.ilerleme-dis{background:var(--acik-mavi);border-radius:20px;height:16px;overflow:hidden}
+.ilerleme-ic{background:var(--turkuaz);height:100%;border-radius:20px;transition:width .5s ease;min-width:0}
+.ilerleme-yazi{display:block;font-size:13px;color:var(--gri);margin-top:3px;text-align:right;font-weight:700}
+
+/* Form alanları */
+.alan{width:100%;border:2px solid var(--acik-mavi);border-radius:14px;padding:13px 14px;font-size:17px;background:#fff;color:var(--lacivert);outline:none}
+.alan:focus{border-color:var(--turkuaz)}
+label.etiket{display:block;font-weight:800;margin:12px 0 6px}
+
+/* HOŞ GELDİN */
+#ekran-hosgeldin{
+  margin:0 -14px;min-height:100vh;padding:40px 22px 40px;
+  background:linear-gradient(160deg,var(--lacivert) 0%,#1d4a72 55%,var(--turkuaz) 130%);
+  color:#fff;text-align:center;
+}
+.logo-emoji{font-size:64px;line-height:1;margin-bottom:8px}
+.emoji-sira{font-size:34px;letter-spacing:6px;margin:14px 0}
+.emoji-sira span{display:inline-block;animation:zipla 2s ease-in-out infinite}
+.emoji-sira span:nth-child(2){animation-delay:.2s}.emoji-sira span:nth-child(3){animation-delay:.4s}
+.emoji-sira span:nth-child(4){animation-delay:.6s}.emoji-sira span:nth-child(5){animation-delay:.8s}
+@keyframes zipla{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.buyuk-baslik{font-size:34px;font-weight:900;letter-spacing:1px;line-height:1.1}
+.slogan{font-size:18px;margin-top:10px;color:var(--sari);font-weight:700}
+.hosgeldin-kart{background:rgba(255,255,255,.12);border-radius:var(--kose);padding:18px;margin-top:26px;text-align:left}
+.hosgeldin-kart .alan{border-color:transparent}
+.hosgeldin-kart label{color:#fff}
+.hosgeldin-kart .kucuk{color:#d8e8f5;margin-top:6px}
+.basla-btn{margin-top:18px;font-size:22px;min-height:62px;background:var(--sari);color:var(--lacivert)}
+.tekrar-mesaj{background:rgba(255,209,102,.18);border-radius:14px;padding:10px 12px;margin-top:16px;font-weight:700}
+
+/* ANA MENÜ */
+.profil-kart{
+  background:linear-gradient(135deg,var(--lacivert),#24507e);color:#fff;
+  border-radius:var(--kose);padding:18px;margin-top:14px;box-shadow:var(--golge)
+}
+.profil-ust{display:flex;align-items:center;gap:12px}
+.avatar{font-size:44px;background:rgba(255,255,255,.15);width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.profil-ad{font-size:20px;font-weight:900}
+.profil-unvan{color:var(--sari);font-weight:800}
+.profil-degerler{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.deger-kutu{background:rgba(255,255,255,.12);border-radius:14px;padding:10px;text-align:center}
+.deger-kutu b{display:block;font-size:22px}
+.modul-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.modul{
+  border:none;border-radius:var(--kose);padding:16px 10px;min-height:118px;cursor:pointer;
+  background:#fff;box-shadow:var(--golge);color:var(--lacivert);font-weight:900;font-size:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
+  transition:transform .12s
+}
+.modul:active{transform:scale(.96)}
+.modul .ikon{font-size:40px}
+.modul .alt-yazi{font-size:12px;font-weight:700;color:var(--gri)}
+.modul.genis{grid-column:span 2;flex-direction:row;min-height:84px;gap:14px}
+.modul.m1{background:#E8F5FF}.modul.m2{background:#E6FAF7}.modul.m3{background:#FFF6DE}
+.modul.m4{background:#EAF8EF}.modul.m5{background:#F1EEFF}.modul.m6{background:#FFEDEC}.modul.m7{background:#FFF6DE}
+.alt-imza{text-align:center;font-size:13px;color:var(--gri);margin:22px 0 6px}
+
+/* Alt bar */
+.alt-bar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:30;
+  background:var(--beyaz);box-shadow:0 -4px 16px rgba(20,43,74,.1);border-radius:20px 20px 0 0;
+  display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+}
+.alt-bar.gizli{display:none}
+.alt-bar button{border:none;background:none;padding:8px 4px;font-size:13px;font-weight:800;color:var(--gri);cursor:pointer;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.alt-bar button span{font-size:24px}
+.alt-bar button.secili{color:var(--lacivert);background:var(--acik-mavi)}
+
+/* ÖĞRENİYORUM */
+.ders-kart .ders-emoji{font-size:38px}
+.ders-kart .ornek{background:var(--acik-mavi);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
+.ders-kart .ornek b{display:block;margin-bottom:2px}
+
+/* GÖREVLER */
+.buyuk-emoji{font-size:84px;text-align:center;margin:10px 0 4px;line-height:1.1}
+.soru-metni{font-size:20px;font-weight:800;text-align:center;margin:6px 0}
+.cevap-btn{font-size:19px;min-height:64px}
+.cevap-btn.dogru{background:var(--yesil);opacity:1}
+.cevap-btn.yanlis{background:var(--kirmizi);opacity:1}
+.geri-bildirim{border-radius:14px;padding:12px 14px;margin-top:14px}
+.geri-bildirim.iyi{background:#EAF8EF;border:2px solid var(--yesil)}
+.geri-bildirim.kotu{background:#FFF1F0;border:2px solid var(--kirmizi)}
+.geri-bildirim.bilgi{background:var(--acik-mavi);border:2px solid var(--turkuaz)}
+.geri-bildirim b{display:block;font-size:18px;margin-bottom:4px}
+.bitis-panel{text-align:center}
+.bitis-panel .buyuk-emoji{font-size:72px}
+
+/* BÜTÇEM */
+.bilgi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bilgi-kart{background:#fff;border-radius:16px;box-shadow:var(--golge);padding:12px;text-align:center}
+.bilgi-kart .ikon{font-size:26px}
+.bilgi-kart b{display:block;font-size:21px}
+.bilgi-kart.genis{grid-column:span 2;background:var(--lacivert);color:#fff}
+.bilgi-kart.genis b{font-size:28px;color:var(--sari)}
+.urun-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.urun{background:#fff;border-radius:16px;box-shadow:var(--golge);padding:14px 10px;text-align:center}
+.urun .ikon{font-size:44px}
+.urun .ad{font-weight:900}
+.urun .fiyat{font-size:20px;font-weight:900;color:var(--turkuaz);margin:4px 0 8px}
+.urun.yetmiyor .fiyat{color:var(--kirmizi)}
+.liste{list-style:none}
+.liste li{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px dashed var(--acik-mavi)}
+.liste li:last-child{border-bottom:none}
+.bos-durum{text-align:center;color:var(--gri);padding:12px}
+.formul{background:var(--acik-mavi);border-radius:12px;padding:8px 10px;margin-top:10px;font-size:14px;text-align:center;font-weight:700}
+
+/* AKILLI ALIŞVERİŞ */
+.karsilastir{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.secenek-kart{border:3px solid transparent;background:#fff;border-radius:16px;box-shadow:var(--golge);padding:12px 8px;text-align:center}
+.secenek-kart.secildi{border-color:var(--turkuaz);background:#E6FAF7}
+.secenek-kart .harf{display:inline-block;background:var(--lacivert);color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;font-weight:900}
+.secenek-kart .ikon{font-size:42px;margin:4px 0}
+.secenek-kart .fiyat{font-size:22px;font-weight:900;color:var(--turkuaz)}
+.neden-btn{display:block;width:100%;text-align:left;border:2px solid var(--acik-mavi);background:#fff;border-radius:14px;padding:12px 14px;margin-top:8px;font-size:16px;font-weight:700;color:var(--lacivert);cursor:pointer}
+.neden-btn:hover{border-color:var(--turkuaz)}
+.neden-btn.secildi{border-color:var(--turkuaz);background:#E6FAF7}
+.birim-tablo{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+.birim-tablo td,.birim-tablo th{padding:8px 6px;border-bottom:1px solid var(--acik-mavi);text-align:center}
+.birim-tablo tr.kazanan{background:#EAF8EF;font-weight:900}
+.sekme-sira{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.sekme{border:none;background:#fff;box-shadow:var(--golge);border-radius:12px;padding:8px 12px;font-weight:800;cursor:pointer;color:var(--lacivert);white-space:nowrap;font-size:15px}
+.sekme.secili{background:var(--lacivert);color:#fff}
+
+/* TASARRUF */
+.secim-chipleri{display:flex;flex-wrap:wrap;gap:8px}
+.secim-chip{border:2px solid var(--acik-mavi);background:#fff;border-radius:30px;padding:10px 14px;font-size:15px;font-weight:800;cursor:pointer;color:var(--lacivert)}
+.secim-chip.secili{background:var(--turkuaz);border-color:var(--turkuaz);color:#fff}
+.agac-kutu{text-align:center;padding:8px 0}
+.agac{line-height:1;transition:font-size .4s ease}
+.agac-ad{font-weight:900;font-size:19px;margin-top:6px}
+.hizli-tutarlar{display:flex;gap:8px;margin-top:8px}
+.hizli-tutarlar button{flex:1}
+.kutlama-kart{background:linear-gradient(135deg,#FFF6DE,#EAF8EF);text-align:center;border:2px solid var(--sari)}
+
+/* SENARYOLAR */
+.hikaye{background:var(--acik-mavi);border-radius:14px;padding:12px;margin:8px 0;font-size:16px}
+.secim-satiri{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--acik-mavi);border-radius:14px;padding:12px;margin-top:8px;cursor:pointer;font-weight:800}
+.secim-satiri.secili{border-color:var(--turkuaz);background:#E6FAF7}
+.secim-satiri input{width:24px;height:24px;accent-color:var(--turkuaz);flex-shrink:0}
+.secim-satiri .ikon{font-size:30px}
+.secim-satiri .fiyat{margin-left:auto;color:var(--turkuaz);white-space:nowrap}
+.secim-satiri.kilitli{cursor:default;opacity:.85}
+.toplam-sira{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.toplam-sira div{background:var(--acik-mavi);border-radius:12px;padding:8px 4px;font-size:13px;font-weight:700}
+.toplam-sira b{display:block;font-size:18px}
+.etiket-ihtiyac{background:var(--yesil);color:#fff;border-radius:8px;padding:1px 7px;font-size:12px;margin-left:6px}
+.etiket-istek{background:var(--sari);color:var(--lacivert);border-radius:8px;padding:1px 7px;font-size:12px;margin-left:6px}
+
+/* SONUÇLARIM / PROFİL */
+.istatistik{display:flex;align-items:center;gap:12px}
+.istatistik .ikon{font-size:30px;width:46px;height:46px;border-radius:14px;background:var(--acik-mavi);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.istatistik .metin{flex:1}
+.istatistik .sayi{font-size:22px;font-weight:900}
+.unvan-kart{background:linear-gradient(135deg,var(--lacivert),#24507e);color:#fff;text-align:center}
+.unvan-kart .unvan-yazi{font-size:26px;font-weight:900;color:var(--sari);margin:4px 0}
+.avatar-secim{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.avatar-secim button{font-size:30px;width:54px;height:54px;border-radius:50%;border:3px solid transparent;background:var(--acik-mavi);cursor:pointer}
+.avatar-secim button.secili{border-color:var(--turkuaz);background:#E6FAF7}
+.yazdir-baslik{display:none}
+
+/* Bildirim (toast) */
+.toast{
+  position:fixed;top:14px;left:50%;transform:translate(-50%,-200%);z-index:1000;pointer-events:none;visibility:hidden;
+  width:calc(100% - 28px);max-width:452px;border-radius:16px;padding:14px 16px;
+  font-weight:800;font-size:16px;box-shadow:0 8px 24px rgba(20,43,74,.25);
+  transition:transform .3s ease;background:var(--lacivert);color:#fff;text-align:center
+}
+.toast.goster{transform:translate(-50%,0);visibility:visible}
+.toast.basari{background:var(--yesil)}
+.toast.hata{background:var(--kirmizi)}
+.toast.bilgi{background:var(--lacivert)}
+
+/* Açılır pencere (modal) */
+.perde{position:fixed;inset:0;background:rgba(20,43,74,.55);z-index:900;display:none;align-items:center;justify-content:center;padding:20px}
+.perde.acik{display:flex}
+.pencere{background:#fff;border-radius:22px;padding:22px;max-width:380px;width:100%;text-align:center;animation:buyu .3s ease}
+@keyframes buyu{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.pencere .buyuk-emoji{font-size:70px}
+.pencere h3{font-size:22px;margin:6px 0}
+
+/* Konfeti */
+#konfeti{position:fixed;inset:0;pointer-events:none;z-index:950;overflow:hidden;display:none}
+#konfeti.aktif{display:block}
+#konfeti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation-name:dus;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes dus{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Yazdırma: sadece sonuç sayfası görünsün */
+@media print{
+  .alt-bar,.ust-bar,.toast,.yazdir-gizle,#konfeti{display:none!important}
+  body{background:#fff}
+  .kart{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .yazdir-baslik{display:block;margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="uygulama">
+
+  <!-- =================== 1) HOŞ GELDİN =================== -->
+  <section class="ekran" id="ekran-hosgeldin">
+    <div class="logo-emoji">🕵️</div>
+    <h1 class="buyuk-baslik">FİNANS<br>DEDEKTİFLERİ</h1>
+    <p class="slogan">Paranı tanı, bütçeni planla, geleceğini düşün!</p>
+    <div class="emoji-sira" aria-hidden="true"><span>🐷</span><span>💰</span><span>🪙</span><span>🔍</span><span>🕵️</span></div>
+    <div id="tekrarMesaj"></div>
+    <div class="hosgeldin-kart">
+      <label class="etiket" for="takmaAdGiris">Dedektif adın (takma ad)</label>
+      <input class="alan" id="takmaAdGiris" maxlength="20" placeholder="Finans Dedektifi 01" autocomplete="off">
+      <p class="kucuk">🔒 Gerçek adını, e-postanı veya telefonunu yazma. Boş bırakırsan "Finans Dedektifi 01" olursun.</p>
+    </div>
+    <button class="btn basla-btn" onclick="baslaTiklandi()">🚀 BAŞLA</button>
+  </section>
+
+  <!-- =================== 2) ANA MENÜ =================== -->
+  <section class="ekran" id="ekran-anamenu">
+    <div class="profil-kart">
+      <div class="profil-ust">
+        <div class="avatar chip-avatar">🕵️</div>
+        <div>
+          <div class="kucuk" style="color:#cfe3f5">Hoş geldin,</div>
+          <div class="profil-ad chip-ad">Finans Dedektifi 01</div>
+          <div class="profil-unvan chip-unvan">🌱 Finans Çırağı</div>
+        </div>
+      </div>
+      <div class="profil-degerler">
+        <div class="deger-kutu">⭐ Puan<b class="chip-puan">0</b></div>
+        <div class="deger-kutu">💰 Bakiye<b><span class="chip-bakiye">0</span> TL</b></div>
+      </div>
+    </div>
+
+    <div class="modul-grid">
+      <button class="modul m1" onclick="git('ogreniyorum')"><span class="ikon">🧠</span>ÖĞRENİYORUM<span class="alt-yazi" id="altOgren"></span></button>
+      <button class="modul m2" onclick="git('gorevler')"><span class="ikon">🎮</span>GÖREVLER<span class="alt-yazi" id="altGorev"></span></button>
+      <button class="modul m3" onclick="git('butcem')"><span class="ikon">💰</span>BÜTÇEM<span class="alt-yazi" id="altButce"></span></button>
+      <button class="modul m4" onclick="git('tasarruf')"><span class="ikon">🎯</span>HEDEFİM<span class="alt-yazi" id="altHedef"></span></button>
+      <button class="modul m5" onclick="git('akilli')"><span class="ikon">🛒</span>Akıllı Alışveriş<span class="alt-yazi" id="altAkilli"></span></button>
+      <button class="modul m6" onclick="git('senaryolar')"><span class="ikon">🕵️</span>Karar Senaryoları<span class="alt-yazi" id="altSenaryo"></span></button>
+      <button class="modul m7 genis" onclick="git('sonuclarim')"><span class="ikon">🏆</span>Sonuçlarım</button>
+    </div>
+    <p class="alt-imza">🕵️ Finans Dedektifleri Kulübü tarafından hazırlandı · 2026</p>
+  </section>
+
+  <!-- =================== 3) ÖĞRENİYORUM =================== -->
+  <section class="ekran" id="ekran-ogreniyorum">
+    <header class="ust-bar">
+      <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
+      <h2>🧠 Öğreniyorum</h2>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+    </header>
+    <div class="kart">
+      <h3>📖 Ders ilerlemen</h3>
+      <div id="dersIlerleme"></div>
+      <p class="kucuk">Her dersi okuyup "Öğrendim" dersen ilk seferde +5 puan kazanırsın.</p>
+    </div>
+    <div id="dersListesi"></div>
+  </section>
+
+  <!-- =================== 4) GÖREVLER =================== -->
+  <section class="ekran" id="ekran-gorevler">
+    <header class="ust-bar">
+      <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
+      <h2>🎮 İhtiyaç mı, İstek mi?</h2>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+    </header>
+    <div id="gorevIcerik"></div>
+  </section>
+
+  <!-- =================== 5) BÜTÇEM =================== -->
+  <section class="ekran" id="ekran-butcem">
+    <header class="ust-bar">
+      <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
+      <h2>💰 Bütçem</h2>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+    </header>
+    <div id="butceBilgi"></div>
+    <div class="kart">
+      <h3>🛍️ Ürünler</h3>
+      <p class="kucuk">Önce düşün: Bu ürün ihtiyaç mı, istek mi? İlk alışverişinde +10 puan!</p>
+      <div class="urun-grid" id="urunListesi" style="margin-top:10px"></div>
+    </div>
+    <div class="kart">
+      <h3>🧾 Alışveriş Listem</h3>
+      <ul class="liste" id="alisverisListesiAlan"></ul>
+    </div>
+  </section>
+
+  <!-- =================== 6) AKILLI ALIŞVERİŞ =================== -->
+  <section class="ekran" id="ekran-akilli">
+    <header class="ust-bar">
+      <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
+      <h2>🛒 Akıllı Alışveriş</h2>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+    </header>
+    <div class="kart ortala">
+      <h3>HANGİSİ DAHA AVANTAJLI? 🤔</h3>
+      <div id="akilliIlerleme"></div>
+      <div class="sekme-sira" id="akilliSekmeler"></div>
+    </div>
+    <div id="akilliIcerik"></div>
+  </section>
+
+  <!-- =================== 7) TASARRUF HEDEFİM =================== -->
+  <section class="ekran" id="ekran-tasarruf">
+    <header class="ust-bar">
+      <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
+      <h2>🎯 Tasarruf Hedefim</h2>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+    </header>
+    <div id="tasarrufIcerik"></div>
+  </section>
+
+  <!-- =================== 8) KARAR SENARYOLARI =================== -->
+  <section class="ekran" id="ekran-senaryolar">
+    <header class="ust-bar">
+      <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
+      <h2>🕵️ Karar Senaryoları</h2>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+    </header>
+    <div class="kart">
+      <div id="senaryoIlerleme"></div>
+      <div class="sekme-sira" id="senaryoSekmeler"></div>
+    </div>
+    <div id="senaryoIcerik"></div>
+  </section>
+
+  <!-- =================== 9) SONUÇLARIM =================== -->
+  <section class="ekran" id="ekran-sonuclarim">
+    <header class="ust-bar">
+      <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
+      <h2>🏆 Sonuçlarım</h2>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+    </header>
+    <div class="yazdir-baslik" id="yazdirBaslik"></div>
+    <div id="sonucIcerik"></div>
+    <button class="btn btn-lacivert yazdir-gizle" onclick="window.print()" style="margin-top:6px">🖨️ Sonuçlarımı Yazdır / PDF Kaydet</button>
+  </section>
+
+  <!-- =================== 10) PROFİLİM =================== -->
+  <section class="ekran" id="ekran-profilim">
+    <header class="ust-bar">
+      <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
+      <h2>👤 Profilim</h2>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+    </header>
+    <div id="profilIcerik"></div>
+  </section>
+
+</div>
+
+<!-- Alt menü -->
+<nav class="alt-bar gizli" id="altBar">
+  <button data-hedef="profilim" onclick="git('profilim')"><span>👤</span>Profilim</button>
+  <button data-hedef="anamenu" onclick="git('anamenu')"><span>🏠</span>Ana Menü</button>
+  <button data-hedef="sonuclarim" onclick="git('sonuclarim')"><span>🏆</span>Sonuçlarım</button>
+</nav>
+
+<!-- Bildirim kutusu, açılır pencere ve konfeti -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="perde" id="perde"><div class="pencere" id="pencere"></div></div>
+<div id="konfeti" aria-hidden="true"></div>
+
+<script>
+/* =========================================================
+   FİNANS DEDEKTİFLERİ - JavaScript Kodlarımız
+   Tüm veriler tarayıcının hafızasında (localStorage) saklanır.
+   İnternet olmadan da çalışır. Sayfa kapansa bile puanın kaybolmaz!
+   ========================================================= */
+
+/* ---------- 1) SORU VE GÖREV VERİLERİMİZ ----------
+   Hepsi liste içinde nesne olarak tutuluyor. Alanlar:
+   id, soru, emoji, secenekler, dogruCevap, aciklama, puan, kategori
+   İleride bu listeleri Google E-Tablolar'dan da yükleyebiliriz,
+   yapıları aynı kaldığı sürece uygulamanın geri kalanı değişmez. */
+
+const DERSLER = [
+  { id:"d1", emoji:"🤔", baslik:"İhtiyaç ve istek nedir?", puan:5, kategori:"ders",
+    aciklama:"İhtiyaç, yaşamak ve günlük hayatımızı sürdürmek için mutlaka gereken şeylerdir: su, yemek, barınma, okul malzemesi gibi. İstek ise sahip olmak hoşumuza giden ama olmadan da yaşayabileceğimiz şeylerdir.",
+    ornek:"Susadığında su içmek bir ihtiyaçtır. Su yerine pahalı bir gazlı içecek istemek ise bir istektir." },
+  { id:"d2", emoji:"📋", baslik:"Bütçe nedir?", puan:5, kategori:"ders",
+    aciklama:"Bütçe, elindeki parayı nasıl kullanacağını önceden planlamaktır. Ne kadar paran var, neye ne kadar harcayacaksın, ne kadar biriktireceksin, hepsini bir plana yazarsın.",
+    ornek:"Haftalık 100 TL harçlığın var. 40 TL'yi okul yemeğine, 20 TL'yi kırtasiyeye ayırıp 40 TL'yi biriktirmeye karar verirsen bütçe yapmış olursun." },
+  { id:"d3", emoji:"💸", baslik:"Gelir ve gider nedir?", puan:5, kategori:"ders",
+    aciklama:"Gelir, eline geçen paradır. Gider ise harcadığın paradır. Giderin gelirinden fazla olursa paran yetmez ve borçlanabilirsin.",
+    ornek:"Ailenden aldığın harçlık senin gelirindir. Kantinden aldığın tost ise giderindir." },
+  { id:"d4", emoji:"🐷", baslik:"Tasarruf nedir?", puan:5, kategori:"ders",
+    aciklama:"Tasarruf, paranı ve kaynaklarını gereksiz yere harcamamak, dikkatli kullanmaktır. Sadece para değil, su ve elektrik de tasarruf edilebilir.",
+    ornek:"Kantinde her gün içecek almak yerine evden suluk getirirsen her hafta biraz para tasarruf edersin." },
+  { id:"d5", emoji:"🏦", baslik:"Birikim neden önemlidir?", puan:5, kategori:"ders",
+    aciklama:"Birikim, tasarruf ettiğin paraların zamanla bir araya gelmesidir. Birikimin olursa büyük bir hedefe ulaşabilir, beklenmedik bir durumda da zorlanmazsın.",
+    ornek:"Her hafta 20 TL biriktirirsen 10 hafta sonra 200 TL'lik bir kitap setini kendi paranla alabilirsin." },
+  { id:"d6", emoji:"🛒", baslik:"Akıllı alışveriş nedir?", puan:5, kategori:"ders",
+    aciklama:"Akıllı alışveriş, almadan önce düşünmektir: Gerçekten ihtiyacım var mı? Bütçem yetiyor mu? Başka bir seçenek daha uygun mu? Reklama göre değil, ihtiyacına göre karar vermektir.",
+    ornek:"Reklamda gördüğün parlak kalem seti yerine ihtiyacın olan, sağlam ve uygun fiyatlı kalemi seçmek akıllı alışveriştir." },
+  { id:"d7", emoji:"⚖️", baslik:"Fiyat ve miktar karşılaştırması nasıl yapılır?", puan:5, kategori:"ders",
+    aciklama:"Farklı büyüklükteki ürünleri karşılaştırmak için birim fiyatı hesaplarız: Fiyat ÷ Miktar. Birim fiyatı düşük olan ürün daha avantajlıdır. Ama ihtiyacından fazlasını almak da israf olabilir!",
+    ornek:"10 kalem 20 TL ise 1 kalem 2 TL'dir. 5 kalem 15 TL ise 1 kalem 3 TL'dir. Yani ilk paket daha avantajlıdır." }
+];
+
+const GOREV_SORULARI = [
+  { id:"g1", emoji:"🍎", soru:"Okulda teneffüste yemek için elma almak", secenekler:["İhtiyaç","İstek"], dogruCevap:"İhtiyaç", puan:10, kategori:"ihtiyac-istek",
+    aciklama:"Sağlıklı beslenmek vücudumuz için gereklidir. Elma gibi besinler bir ihtiyaçtır." },
+  { id:"g2", emoji:"🧸", soru:"Zaten oyuncakların varken yeni bir oyuncak almak", secenekler:["İhtiyaç","İstek"], dogruCevap:"İstek", puan:10, kategori:"ihtiyac-istek",
+    aciklama:"Yeni oyuncak eğlencelidir ama olmadan da yaşayabiliriz. Bu yüzden bir istektir." },
+  { id:"g3", emoji:"💧", soru:"Susadığında su içmek", secenekler:["İhtiyaç","İstek"], dogruCevap:"İhtiyaç", puan:10, kategori:"ihtiyac-istek",
+    aciklama:"Su, yaşamak için mutlaka gereklidir. En temel ihtiyaçlarımızdan biridir." },
+  { id:"g4", emoji:"🎮", soru:"Yeni çıkan oyun konsolunu almak", secenekler:["İhtiyaç","İstek"], dogruCevap:"İstek", puan:10, kategori:"ihtiyac-istek",
+    aciklama:"Oyun konsolu eğlence içindir. Hayatımızı sürdürmek için gerekli değildir, yani istektir." },
+  { id:"g5", emoji:"🧥", soru:"Kış geldi ve hiç kalın montun yok. Kışlık mont almak", secenekler:["İhtiyaç","İstek"], dogruCevap:"İhtiyaç", puan:10, kategori:"ihtiyac-istek",
+    aciklama:"Soğukta hasta olmamak için kalın giysiye ihtiyacımız vardır. Montun yoksa almak bir ihtiyaçtır." },
+  { id:"g6", emoji:"📓", soru:"Defterin bitti. Okul için yeni defter almak", secenekler:["İhtiyaç","İstek"], dogruCevap:"İhtiyaç", puan:10, kategori:"ihtiyac-istek",
+    aciklama:"Ders çalışmak için deftere ihtiyacımız vardır. Okul malzemeleri ihtiyaçtır." },
+  { id:"g7", emoji:"👟", soru:"Ayakkabın sağlam olduğu halde moda olan yeni spor ayakkabıyı almak", secenekler:["İhtiyaç","İstek"], dogruCevap:"İstek", puan:10, kategori:"ihtiyac-istek",
+    aciklama:"Sağlam bir ayakkabın varsa yenisi sadece hoşuna gittiği için alınır. Bu bir istektir." },
+  { id:"g8", emoji:"👜", soru:"Çantan yeni ve sağlamken bir çanta daha almak", secenekler:["İhtiyaç","İstek"], dogruCevap:"İstek", puan:10, kategori:"ihtiyac-istek",
+    aciklama:"Kullandığın çanta işini görüyorsa ikinci bir çanta gereksizdir. Bu bir istektir." },
+  { id:"g9", emoji:"🍽️", soru:"Acıktığında yemek yemek", secenekler:["İhtiyaç","İstek"], dogruCevap:"İhtiyaç", puan:10, kategori:"ihtiyac-istek",
+    aciklama:"Yemek yemek enerji almamızı sağlar ve yaşamak için gereklidir. Bu bir ihtiyaçtır." },
+  { id:"g10", emoji:"💿", soru:"Bilgisayar için yeni bir oyun satın almak", secenekler:["İhtiyaç","İstek"], dogruCevap:"İstek", puan:10, kategori:"ihtiyac-istek",
+    aciklama:"Bilgisayar oyunu eğlencelidir ama zorunlu değildir. Bu yüzden bir istektir." }
+];
+
+const URUNLER = [
+  { id:"u1", emoji:"📚", ad:"Kitap", fiyat:60 },
+  { id:"u2", emoji:"🍎", ad:"Meyve", fiyat:30 },
+  { id:"u3", emoji:"🧸", ad:"Oyuncak", fiyat:80 },
+  { id:"u4", emoji:"🎨", ad:"Boya seti", fiyat:50 }
+];
+
+/* Akıllı alışveriş görevleri: "secenekler" içinde A ve B ürünleri var.
+   Doğru ürün, birim fiyatı (fiyat ÷ miktar) düşük olandır; kod bunu kendisi hesaplar. */
+const NEDENLER = [
+  "Birim fiyatı daha uygun olduğu için",
+  "İhtiyacımı karşıladığı için",
+  "Daha fazla ürün olduğu için",
+  "Reklamı daha güzel olduğu için"
+];
+const AKILLI_GOREVLER = [
+  { id:"a1", emoji:"✏️", soru:"Okul için kalem alacaksın. Hangi paket daha avantajlı?", puan:20, kategori:"akilli-alisveris", dogruNeden:0,
+    secenekler:[ {ad:"Kalem paketi", emoji:"✏️", miktar:10, birim:"kalem", fiyat:20}, {ad:"Kalem paketi", emoji:"🖊️", miktar:5, birim:"kalem", fiyat:15} ],
+    aciklama:"A paketinde 1 kalem 2 TL, B paketinde 1 kalem 3 TL. A daha avantajlı." },
+  { id:"a2", emoji:"💧", soru:"Spor salonunda içmek için su alacaksın. Hangisi daha avantajlı?", puan:20, kategori:"akilli-alisveris", dogruNeden:0,
+    secenekler:[ {ad:"6'lı su", emoji:"🧃", miktar:6, birim:"şişe", fiyat:30}, {ad:"Tek su", emoji:"💧", miktar:1, birim:"şişe", fiyat:4} ],
+    aciklama:"6'lı pakette 1 şişe 5 TL, tek şişe ise 4 TL. Büyük paket her zaman ucuz değildir!" },
+  { id:"a3", emoji:"📓", soru:"Yeni dönem için defter alacaksın. Hangisi daha avantajlı?", puan:20, kategori:"akilli-alisveris", dogruNeden:0,
+    secenekler:[ {ad:"Defter seti", emoji:"📒", miktar:3, birim:"defter", fiyat:45}, {ad:"Defter seti", emoji:"📚", miktar:5, birim:"defter", fiyat:60} ],
+    aciklama:"A setinde 1 defter 15 TL, B setinde 1 defter 12 TL. B daha avantajlı." },
+  { id:"a4", emoji:"🧃", soru:"Okul gezisi için meyve suyu alacaksın. Hangisi daha avantajlı?", puan:20, kategori:"akilli-alisveris", dogruNeden:0,
+    secenekler:[ {ad:"Meyve suyu", emoji:"🧃", miktar:4, birim:"kutu", fiyat:32}, {ad:"Meyve suyu", emoji:"🥤", miktar:1, birim:"kutu", fiyat:10} ],
+    aciklama:"4'lü pakette 1 kutu 8 TL, tek kutu 10 TL. A daha avantajlı." },
+  { id:"a5", emoji:"🧽", soru:"Silgi alacaksın. Hangisi daha avantajlı?", puan:20, kategori:"akilli-alisveris", dogruNeden:0,
+    secenekler:[ {ad:"Silgi", emoji:"🩹", miktar:2, birim:"silgi", fiyat:10}, {ad:"Silgi paketi", emoji:"📦", miktar:6, birim:"silgi", fiyat:36} ],
+    aciklama:"A'da 1 silgi 5 TL, B'de 1 silgi 6 TL. Küçük paket bu sefer daha avantajlı!" }
+];
+
+/* Karar senaryoları: her seçeneğin türü "ihtiyac" ya da "istek" */
+const SENARYOLAR = [
+  { id:"s1", emoji:"🎒", baslik:"Okul Çantası Sorunu", butce:250, puan:20, kategori:"senaryo",
+    hikaye:"Okul çantanın fermuarı bozuldu, kitapların düşüyor. Bu hafta bir de okuma kitabı alman gerekiyor. Arkadaşın ise yeni çıkan oyunu almanı söylüyor.",
+    secenekler:[
+      {id:"s1a", emoji:"🎒", ad:"Çanta fermuarı tamiri", fiyat:120, tur:"ihtiyac", neden:"çantanın fermuarı bozuk"},
+      {id:"s1b", emoji:"🎮", ad:"Yeni oyun", fiyat:180, tur:"istek"},
+      {id:"s1c", emoji:"📚", ad:"Okuma kitabı", fiyat:70, tur:"ihtiyac", neden:"öğretmenin kitabı okumanı istedi"} ] },
+  { id:"s2", emoji:"🚌", baslik:"Okul Gezisi", butce:150, puan:20, kategori:"senaryo",
+    hikaye:"Sınıfınla müzeye geziye gideceksin. Gezi ücretini ödemen ve öğle yemeği hazırlaman gerekiyor. Müzede de çok güzel hatıra şapkalar satılıyor.",
+    secenekler:[
+      {id:"s2a", emoji:"🚌", ad:"Gezi ücreti", fiyat:80, tur:"ihtiyac", neden:"geziye katılmak için ücret ödemelisin"},
+      {id:"s2b", emoji:"🧢", ad:"Hatıra şapka", fiyat:60, tur:"istek"},
+      {id:"s2c", emoji:"🥪", ad:"Gezi için yiyecek", fiyat:40, tur:"ihtiyac", neden:"gün boyu aç kalmamalısın"} ] },
+  { id:"s3", emoji:"⚽", baslik:"Spor Kursu", butce:200, puan:20, kategori:"senaryo",
+    hikaye:"Okulun futbol kursuna yazıldın. Eski spor ayakkabın ayağına küçük geliyor, çorapların da delindi. Vitrinde gördüğün akıllı saat de çok hoşuna gitti.",
+    secenekler:[
+      {id:"s3a", emoji:"⌚", ad:"Akıllı saat", fiyat:150, tur:"istek"},
+      {id:"s3b", emoji:"👟", ad:"Spor ayakkabısı", fiyat:110, tur:"ihtiyac", neden:"eski ayakkabın küçük geliyor"},
+      {id:"s3c", emoji:"🧦", ad:"Spor çorabı", fiyat:30, tur:"ihtiyac", neden:"çorapların delindi"} ] },
+  { id:"s4", emoji:"✏️", baslik:"Kırtasiye Alışverişi", butce:100, puan:20, kategori:"senaryo",
+    hikaye:"Yarın matematik sınavın var. Kalemin ve silgin kayboldu, öğretmenin de geometri seti getirmeni istedi. Kırtasiyede simli çıkartma setleri de var.",
+    secenekler:[
+      {id:"s4a", emoji:"✏️", ad:"Kalem ve silgi", fiyat:25, tur:"ihtiyac", neden:"sınavda yazı yazmalısın"},
+      {id:"s4b", emoji:"✨", ad:"Simli çıkartma seti", fiyat:45, tur:"istek"},
+      {id:"s4c", emoji:"📐", ad:"Geometri seti", fiyat:35, tur:"ihtiyac", neden:"öğretmenin derste istedi"} ] },
+  { id:"s5", emoji:"❄️", baslik:"Kış Hazırlığı", butce:300, puan:20, kategori:"senaryo",
+    hikaye:"Hava çok soğudu ve yağmur başladı. Eldivenin ve berenin yok, şemsiyen de kırıldı. Bir arkadaşının kablosuz kulaklığı da çok dikkatini çekti.",
+    secenekler:[
+      {id:"s5a", emoji:"🧤", ad:"Eldiven ve bere", fiyat:90, tur:"ihtiyac", neden:"soğukta üşüyüp hasta olabilirsin"},
+      {id:"s5b", emoji:"☂️", ad:"Şemsiye", fiyat:60, tur:"ihtiyac", neden:"yağmurda ıslanırsın"},
+      {id:"s5c", emoji:"🎧", ad:"Kablosuz kulaklık", fiyat:220, tur:"istek"} ] }
+];
+
+const TASARRUF_SECENEKLERI = ["📚 Kitap", "⚽ Spor malzemesi", "🎨 Resim seti", "🎁 Hediye", "⭐ Kendi hedefim"];
+const AVATARLAR = ["🕵️","🕵️‍♀️","🦊","🐼","🐯","🦉","🐱","🚀"];
+const BASLANGIC_BUTCESI = 200;
+const BUTCE_ODUL_PUANI = 10;
+const TASARRUF_ODUL_PUANI = 15;
+/* Harçlık ödülleri: Öğrenci görevleri tamamladıkça para kazanır, böylece bakiyesi hiç bitmez */
+const HARCLIK_GOREV_SETI = 50;
+const HARCLIK_AKILLI = 10;
+const HARCLIK_SENARYO = 15;
+
+/* ---------- 2) DEĞİŞKENLERİMİZ (tek kaynak) ----------
+   Tüm ekranlar bu "v" nesnesinden okur. Her değişken localStorage'a ayrı kaydedilir. */
+const VARSAYILANLAR = {
+  puan:0, bakiye:BASLANGIC_BUTCESI, hedef:150, birikim:0, harcama:0, dogruSayisi:0, soruNo:1,
+  kullaniciAdi:"Finans Dedektifi 01", avatar:"🕵️",
+  cozulenSoruSayisi:0, tamamlananGorevSayisi:0, tamamlananHedefSayisi:0, alisverisSayisi:0,
+  alisverisListesi:[], tamamlananSorular:[], cozulenSorular:[], tamamlananDersler:[],
+  tamamlananAkilliGorevler:[], tamamlananSenaryolar:[],
+  kazanilanUnvan:"🌱 Finans Çırağı", secilenTasarrufHedefi:"📚 Kitap",
+  butceOdulAlindi:false, tasarrufOdulAlindi:false, gorevOdulAlindi:false,
+  turDogru:0, kazanilanHarclik:0, toplamBirikimeAyrilan:0,
+  kayitVar:false
+};
+const ON_EK = "fd_"; // localStorage anahtarlarının başına eklenir
+let v = {};
+let depolamaHatasi = false;
+
+function kopyala(x){ return JSON.parse(JSON.stringify(x)); }
+
+function oku(ad){
+  try{
+    const ham = localStorage.getItem(ON_EK + ad);
+    if (ham === null) return undefined;
+    return JSON.parse(ham);
+  }catch(e){ return undefined; }
+}
+
+function hepsiniKaydet(){
+  for (const ad in VARSAYILANLAR){
+    try{ localStorage.setItem(ON_EK + ad, JSON.stringify(v[ad])); }
+    catch(e){
+      if(!depolamaHatasi){ depolamaHatasi = true; bildirim("⚠️ Bu tarayıcı kayıt yapmaya izin vermiyor. Sayfayı kapatınca ilerlemen silinebilir.","hata"); }
+    }
+  }
+}
+
+/* Hoş geldin ekranında çalışır: kayıt yoksa varsayılanları yazar, varsa yükler */
+function verileriYukle(){
+  if (oku("kayitVar") !== true){
+    v = kopyala(VARSAYILANLAR);
+    v.kayitVar = true;
+    hepsiniKaydet();
+    return;
+  }
+  v = {};
+  for (const ad in VARSAYILANLAR){
+    const deger = oku(ad);
+    const varsayilan = VARSAYILANLAR[ad];
+    // Bozuk ya da eksik veri varsa varsayılanı kullan
+    const turUyuyor = deger !== undefined && typeof deger === typeof varsayilan && Array.isArray(deger) === Array.isArray(varsayilan);
+    v[ad] = turUyuyor ? deger : kopyala(varsayilan);
+  }
+}
+
+/* ---------- 3) YARDIMCI FONKSİYONLAR ---------- */
+function $(id){ return document.getElementById(id); }
+
+// Kullanıcının yazdığı metni güvenli hale getirir
+function guvenli(metin){
+  return String(metin).replace(/[&<>"']/g, k => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[k]));
+}
+
+function tl(sayi){
+  return Number(sayi).toLocaleString("tr-TR", {maximumFractionDigits:2}) + " TL";
+}
+
+function ilerlemeHTML(deger, maks, yaziGoster = true, yazi){
+  const yuzde = maks > 0 ? Math.min(100, Math.round(deger / maks * 100)) : 0;
+  const altYazi = yazi !== undefined ? yazi : `${deger}/${maks} · %${yuzde}`;
+  return `<div class="ilerleme"><div class="ilerleme-dis"><div class="ilerleme-ic" style="width:${yuzde}%"></div></div>${yaziGoster ? `<span class="ilerleme-yazi">${altYazi}</span>` : ""}</div>`;
+}
+
+let toastZamanlayici;
+function bildirim(mesaj, tur = "bilgi"){
+  const t = $("toast");
+  t.textContent = mesaj;
+  t.className = "toast " + tur;
+  void t.offsetWidth; // animasyonu yeniden başlatmak için
+  t.classList.add("goster");
+  clearTimeout(toastZamanlayici);
+  toastZamanlayici = setTimeout(() => t.classList.remove("goster"), 3200);
+}
+
+let konfetiZamanlayici;
+function konfeti(){
+  const alan = $("konfeti");
+  alan.innerHTML = "";
+  const renkler = ["#22C7B8","#FFD166","#57C785","#142B4A","#FF8FA3","#7CC6FE"];
+  for (let i = 0; i < 90; i++){
+    const parca = document.createElement("i");
+    parca.style.left = (Math.random() * 100) + "%";
+    parca.style.background = renkler[i % renkler.length];
+    parca.style.animationDuration = (1.4 + Math.random() * 1.2) + "s";
+    parca.style.animationDelay = (Math.random() * 0.5) + "s";
+    alan.appendChild(parca);
+  }
+  alan.classList.add("aktif");
+  clearTimeout(konfetiZamanlayici);
+  konfetiZamanlayici = setTimeout(() => { alan.classList.remove("aktif"); alan.innerHTML = ""; }, 2800);
+}
+
+function pencereAc(html){ $("pencere").innerHTML = html; $("perde").classList.add("acik"); }
+function pencereKapat(){ $("perde").classList.remove("acik"); }
+
+/* ---------- 4) PUAN, UNVAN VE HARÇLIK ---------- */
+function unvanHesapla(p){
+  if (p <= 50) return "🌱 Finans Çırağı";
+  if (p <= 100) return "🌿 Finans Uzmanı";
+  if (p <= 150) return "🌳 Finans Dedektifi";
+  return "🏆 Finans Ustası";
+}
+
+// Ortak fonksiyonumuz: puan her değiştiğinde çağrılır
+function unvanGuncelle(){
+  const yeniUnvan = unvanHesapla(v.puan);
+  if (yeniUnvan !== v.kazanilanUnvan){
+    v.kazanilanUnvan = yeniUnvan;
+    hepsiniKaydet();
+    setTimeout(() => {
+      konfeti();
+      pencereAc(`
+        <div class="buyuk-emoji">🎖️</div>
+        <h3>Yeni Unvan Kazandın!</h3>
+        <p style="font-size:24px;font-weight:900;color:var(--turkuaz);margin:8px 0">${yeniUnvan}</p>
+        <p class="kucuk">Finans dedektifliğinde bir üst seviyeye çıktın. Böyle devam!</p>
+        <button class="btn" style="margin-top:14px" onclick="pencereKapat()">Süper! 🎉</button>`);
+    }, 900);
+  }
+}
+
+function puanEkle(miktar){
+  v.puan += miktar;
+  unvanGuncelle();
+  hepsiniKaydet();
+  ustBilgileriYenile();
+}
+
+function harclikEkle(miktar){
+  v.bakiye += miktar;
+  v.kazanilanHarclik += miktar;
+  hepsiniKaydet();
+  ustBilgileriYenile();
+}
+
+// En yüksek puan: tüm verilerden otomatik hesaplanır
+function maksimumPuan(){
+  const topla = liste => liste.reduce((t, x) => t + x.puan, 0);
+  return topla(DERSLER) + topla(GOREV_SORULARI) + topla(AKILLI_GOREVLER) + topla(SENARYOLAR) + BUTCE_ODUL_PUANI + TASARRUF_ODUL_PUANI;
+}
+
+// Her ekrandaki puan, bakiye, unvan, ad ve avatar yazılarını günceller
+function ustBilgileriYenile(){
+  document.querySelectorAll(".chip-puan").forEach(e => e.textContent = v.puan);
+  document.querySelectorAll(".chip-bakiye").forEach(e => e.textContent = v.bakiye);
+  document.querySelectorAll(".chip-unvan").forEach(e => e.textContent = v.kazanilanUnvan);
+  document.querySelectorAll(".chip-ad").forEach(e => e.textContent = v.kullaniciAdi);
+  document.querySelectorAll(".chip-avatar").forEach(e => e.textContent = v.avatar);
+}
+
+/* ---------- 5) EKRANLAR ARASI GEÇİŞ ----------
+   Adres çubuğundaki #ekranadi ile çalışır, böylece telefonun geri tuşu da çalışır.
+   Ekran değiştirmek hiçbir değişkeni sıfırlamaz. */
+const EKRANLAR = {
+  hosgeldin: hosgeldinCiz, anamenu: anamenuCiz, ogreniyorum: dersleriCiz, gorevler: gorevCiz,
+  butcem: butceCiz, akilli: akilliCiz, tasarruf: tasarrufCiz, senaryolar: senaryoCiz,
+  sonuclarim: sonuclariCiz, profilim: profilCiz
+};
+
+function git(ekranAdi){
+  if (location.hash === "#" + ekranAdi) ekranGoster(ekranAdi);
+  else location.hash = ekranAdi;
+}
+
+function ekranGoster(ekranAdi){
+  if (!EKRANLAR[ekranAdi]) ekranAdi = "hosgeldin";
+  pencereKapat();
+  document.querySelectorAll(".ekran").forEach(e => e.classList.toggle("aktif", e.id === "ekran-" + ekranAdi));
+  $("altBar").classList.toggle("gizli", ekranAdi === "hosgeldin");
+  document.querySelectorAll("#altBar button").forEach(b => b.classList.toggle("secili", b.dataset.hedef === ekranAdi));
+  EKRANLAR[ekranAdi]();
+  ustBilgileriYenile();
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", () => ekranGoster(location.hash.slice(1)));
+
+/* ---------- 6) HOŞ GELDİN ---------- */
+function hosgeldinCiz(){
+  const giris = $("takmaAdGiris");
+  giris.value = v.kullaniciAdi !== VARSAYILANLAR.kullaniciAdi ? v.kullaniciAdi : "";
+  const ilerlemeVar = v.puan > 0 || v.alisverisSayisi > 0 || v.birikim > 0;
+  $("tekrarMesaj").innerHTML = ilerlemeVar
+    ? `<div class="tekrar-mesaj">👋 Tekrar hoş geldin, ${guvenli(v.kullaniciAdi)}!<br>⭐ ${v.puan} puan · ${v.kazanilanUnvan}</div>`
+    : "";
+}
+
+// Takma ad kontrolü: boş, e-posta ya da telefon numarası olamaz
+function takmaAdKontrol(ad){
+  if (ad.length > 20) return "Takma adın en fazla 20 harf olabilir.";
+  if (ad.includes("@")) return "E-posta adresi yazma. Sadece bir takma ad kullan. 🔒";
+  if (/\d{7,}/.test(ad.replace(/\s/g, ""))) return "Telefon numarası yazma. Sadece bir takma ad kullan. 🔒";
+  return "";
+}
+
+function baslaTiklandi(){
+  const ad = $("takmaAdGiris").value.trim();
+  if (ad !== ""){
+    const hata = takmaAdKontrol(ad);
+    if (hata){ bildirim(hata, "hata"); return; }
+    v.kullaniciAdi = ad;
+  }
+  hepsiniKaydet();
+  bildirim(`Hadi başlayalım, ${v.kullaniciAdi}! 🔍`, "basari");
+  git("anamenu");
+}
+
+/* ---------- 7) ANA MENÜ ---------- */
+function anamenuCiz(){
+  $("altOgren").textContent = `${v.tamamlananDersler.length}/${DERSLER.length} ders`;
+  $("altGorev").textContent = `${v.tamamlananSorular.length}/${GOREV_SORULARI.length} doğru`;
+  $("altButce").textContent = `${v.alisverisSayisi} alışveriş`;
+  $("altHedef").textContent = `${v.birikim}/${v.hedef} TL`;
+  $("altAkilli").textContent = `${v.tamamlananAkilliGorevler.length}/${AKILLI_GOREVLER.length} görev`;
+  $("altSenaryo").textContent = `${v.tamamlananSenaryolar.length}/${SENARYOLAR.length} senaryo`;
+}
+
+/* ---------- 8) ÖĞRENİYORUM ---------- */
+function dersleriCiz(){
+  $("dersIlerleme").innerHTML = ilerlemeHTML(v.tamamlananDersler.length, DERSLER.length);
+  $("dersListesi").innerHTML = DERSLER.map(d => {
+    const tamam = v.tamamlananDersler.includes(d.id);
+    return `
+      <div class="kart ders-kart ${tamam ? "tamam" : ""}">
+        <div class="satir-arasi"><span class="ders-emoji">${d.emoji}</span>${tamam ? '<span class="rozet yesil">✔ Öğrenildi</span>' : `<span class="rozet acik">+${d.puan} puan</span>`}</div>
+        <h3>${d.baslik}</h3>
+        <p>${d.aciklama}</p>
+        <div class="ornek"><b>🏠 Günlük hayattan örnek</b>${d.ornek}</div>
+        <button class="btn ${tamam ? "btn-yesil" : ""}" ${tamam ? "disabled" : ""} onclick="dersTamamla('${d.id}')">${tamam ? "✅ Öğrendin!" : "👍 Öğrendim"}</button>
+      </div>`;
+  }).join("");
+}
+
+function dersTamamla(id){
+  if (v.tamamlananDersler.includes(id)){ bildirim("Bu dersi zaten tamamladın. 👍", "bilgi"); return; }
+  const ders = DERSLER.find(d => d.id === id);
+  v.tamamlananDersler.push(id);
+  puanEkle(ders.puan);
+  if (v.tamamlananDersler.length === DERSLER.length){
+    konfeti();
+    bildirim("Tüm dersleri bitirdin! Gerçek bir finans dedektifisin! 🎓", "basari");
+  } else {
+    bildirim(`Süper! Yeni bir şey öğrendin. +${ders.puan} puan ⭐`, "basari");
+  }
+  dersleriCiz();
+}
+
+/* ---------- 9) GÖREVLER (İhtiyaç mı, istek mi?) ---------- */
+let gorevCevaplandi = false;
+
+function gorevCiz(){
+  const toplam = GOREV_SORULARI.length;
+  if (v.soruNo > toplam){ gorevBitisCiz(); return; }
+  const s = GOREV_SORULARI[v.soruNo - 1];
+  const dahaOnceDogru = v.tamamlananSorular.includes(s.id);
+  gorevCevaplandi = false;
+  $("gorevIcerik").innerHTML = `
+    <div class="kart">
+      <div class="satir-arasi">
+        <span class="rozet">Görev ${v.soruNo} / ${toplam}</span>
+        ${dahaOnceDogru ? '<span class="rozet yesil">✔ Puanı alındı</span>' : `<span class="rozet sari">+${s.puan} puan</span>`}
+      </div>
+      ${ilerlemeHTML(v.soruNo - 1, toplam, true, `${v.soruNo - 1} soru geçildi`)}
+      <div class="buyuk-emoji">${s.emoji}</div>
+      <p class="soru-metni">${s.soru}</p>
+      <p class="kucuk ortala">Sence bu bir ihtiyaç mı, yoksa istek mi?</p>
+      <div class="iki-buton">
+        ${s.secenekler.map((sec, i) => `<button class="btn cevap-btn ${i === 0 ? "" : "btn-lacivert"}" data-cevap="${sec}" onclick="gorevCevapla(this.dataset.cevap)">${i === 0 ? "✅" : "💭"} ${sec}</button>`).join("")}
+      </div>
+      <div id="gorevGeriBildirim"></div>
+    </div>`;
+}
+
+function gorevCevapla(cevap){
+  if (gorevCevaplandi) return; // aynı soruya iki kez cevap verilemez
+  gorevCevaplandi = true;
+  const s = GOREV_SORULARI[v.soruNo - 1];
+  const dogruMu = cevap === s.dogruCevap;
+
+  // Butonları kilitle ve renklendir
+  document.querySelectorAll("#gorevIcerik .cevap-btn").forEach(b => {
+    b.disabled = true;
+    if (b.dataset.cevap === s.dogruCevap) b.classList.add("dogru");
+    else if (b.dataset.cevap === cevap) b.classList.add("yanlis");
+  });
+
+  // Çözülen soru sayısı: her soru sadece bir kez sayılır
+  if (!v.cozulenSorular.includes(s.id)){
+    v.cozulenSorular.push(s.id);
+    v.cozulenSoruSayisi = v.cozulenSorular.length;
+  }
+
+  let html;
+  if (dogruMu){
+    v.turDogru++;
+    if (!v.tamamlananSorular.includes(s.id)){
+      v.tamamlananSorular.push(s.id);
+      v.dogruSayisi = v.tamamlananSorular.length;
+      puanEkle(s.puan);
+      bildirim(`Harika! Doğru cevap. 🎉 +${s.puan} puan`, "basari");
+    } else {
+      bildirim("Harika! Doğru cevap. 🎉 (Bu sorunun puanını daha önce almıştın.)", "basari");
+    }
+    html = `<div class="geri-bildirim iyi"><b>Harika! Doğru cevap. 🎉</b>${s.aciklama}</div>`;
+  } else {
+    bildirim("Bir daha düşün! Neden böyle olduğunu öğrenelim.", "hata");
+    html = `<div class="geri-bildirim kotu"><b>Bir daha düşün! Neden böyle olduğunu öğrenelim.</b>Doğru cevap: <strong>${s.dogruCevap}</strong><br>${s.aciklama}</div>`;
+  }
+  hepsiniKaydet();
+
+  const sonSoru = v.soruNo === GOREV_SORULARI.length;
+  html += `<button class="btn btn-sari" style="margin-top:12px" onclick="gorevSonraki()">${sonSoru ? "🏁 Görevi Bitir" : "Sonraki Soru ➡"}</button>`;
+  $("gorevGeriBildirim").innerHTML = html;
+  $("gorevGeriBildirim").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function gorevSonraki(){
+  if (!gorevCevaplandi){ bildirim("Önce soruyu cevapla. 🙂", "bilgi"); return; }
+  v.soruNo++;
+  if (v.soruNo > GOREV_SORULARI.length && !v.gorevOdulAlindi){
+    // Görev seti sadece BİR kez sayılır ve ödül verir
+    v.gorevOdulAlindi = true;
+    v.tamamlananGorevSayisi += 1;
+    harclikEkle(HARCLIK_GOREV_SETI);
+    konfeti();
+    bildirim(`Görev tamamlandı! 🏁 +${HARCLIK_GOREV_SETI} TL harçlık kazandın!`, "basari");
+  }
+  hepsiniKaydet();
+  gorevCiz();
+  window.scrollTo(0, 0);
+}
+
+function gorevBitisCiz(){
+  const toplam = GOREV_SORULARI.length;
+  $("gorevIcerik").innerHTML = `
+    <div class="kart bitis-panel kutlama-kart">
+      <div class="buyuk-emoji">🏁</div>
+      <h3>Görev tamamlandı!</h3>
+      <p>Bu turda <b>${v.turDogru} / ${toplam}</b> soruyu doğru cevapladın.</p>
+      ${ilerlemeHTML(v.tamamlananSorular.length, toplam, true, `Toplam doğru: ${v.tamamlananSorular.length}/${toplam}`)}
+      <p class="kucuk">${v.tamamlananSorular.length === toplam
+        ? "Tüm soruların puanını topladın. Mükemmel! 🌟"
+        : "Yanlış yaptığın soruları tekrar çözerek puanlarını tamamlayabilirsin."}</p>
+      <div class="iki-buton">
+        <button class="btn" onclick="gorevBastan()">🔁 Baştan Oyna</button>
+        <button class="btn btn-lacivert" onclick="git('anamenu')">🏠 Ana Menü</button>
+      </div>
+    </div>`;
+}
+
+function gorevBastan(){
+  v.soruNo = 1;
+  v.turDogru = 0;
+  hepsiniKaydet();
+  bildirim("Yeni tur başladı! Daha önce puan aldığın sorular tekrar puan vermez.", "bilgi");
+  gorevCiz();
+}
+
+/* ---------- 10) BÜTÇEM ---------- */
+function butceCiz(){
+  $("butceBilgi").innerHTML = `
+    <div class="bilgi-grid">
+      <div class="bilgi-kart"><div class="ikon">🏁</div>Başlangıç bütçesi<b>${tl(BASLANGIC_BUTCESI)}</b></div>
+      <div class="bilgi-kart"><div class="ikon">🎁</div>Kazanılan harçlık<b>+${tl(v.kazanilanHarclik)}</b></div>
+      <div class="bilgi-kart"><div class="ikon">🛍️</div>Harcanan<b>−${tl(v.harcama)}</b></div>
+      <div class="bilgi-kart"><div class="ikon">🐷</div>Birikime ayrılan<b>−${tl(v.toplamBirikimeAyrilan)}</b></div>
+      <div class="bilgi-kart genis"><div class="ikon">💰</div>Kalan bakiyen<b>${tl(v.bakiye)}</b></div>
+    </div>
+    <div class="formul">${BASLANGIC_BUTCESI} + ${v.kazanilanHarclik} − ${v.harcama} − ${v.toplamBirikimeAyrilan} = ${v.bakiye} TL</div>
+    <p class="kucuk ortala" style="margin-top:6px">💡 Paran azaldı mı? Görevleri, akıllı alışverişi ve senaryoları tamamlayarak harçlık kazanabilirsin!</p>`;
+
+  $("urunListesi").innerHTML = URUNLER.map(u => {
+    const yetmiyor = v.bakiye < u.fiyat;
+    return `
+      <div class="urun ${yetmiyor ? "yetmiyor" : ""}">
+        <div class="ikon">${u.emoji}</div>
+        <div class="ad">${u.ad}</div>
+        <div class="fiyat">${tl(u.fiyat)}</div>
+        <button class="btn btn-kucuk" style="width:100%" onclick="satinAl('${u.id}')">🛒 Satın Al</button>
+      </div>`;
+  }).join("");
+
+  const liste = v.alisverisListesi;
+  $("alisverisListesiAlan").innerHTML = liste.length === 0
+    ? `<li class="bos-durum">Henüz bir şey almadın. 🛒</li>`
+    : liste.map(x => `<li><span>${x.emoji} ${guvenli(x.ad)}</span><b>${tl(x.fiyat)}</b></li>`).join("")
+      + `<li><span><b>Toplam (${liste.length} ürün)</b></span><b>${tl(v.harcama)}</b></li>`;
+}
+
+function satinAl(id){
+  const u = URUNLER.find(x => x.id === id);
+  if (v.bakiye >= u.fiyat){
+    v.bakiye -= u.fiyat;
+    v.harcama += u.fiyat;
+    v.alisverisListesi.push({ ad:u.ad, emoji:u.emoji, fiyat:u.fiyat });
+    v.alisverisSayisi += 1;
+    hepsiniKaydet();
+    if (!v.butceOdulAlindi){
+      v.butceOdulAlindi = true;
+      puanEkle(BUTCE_ODUL_PUANI);
+      bildirim(`Alışveriş başarılı! 🎉 İlk alışverişin için +${BUTCE_ODUL_PUANI} puan!`, "basari");
+    } else {
+      bildirim("Alışveriş başarılı! 🎉", "basari");
+    }
+    ustBilgileriYenile();
+    butceCiz();
+  } else {
+    // Hiçbir şey değişmez, bakiye eksiye düşmez
+    bildirim("Bütçen bu ürünü almaya yetmiyor. Başka bir seçim yapabilirsin.", "hata");
+  }
+}
+
+/* ---------- 11) AKILLI ALIŞVERİŞ ---------- */
+let akilliSira = 0;        // hangi görevdeyiz
+let akilliUrunSecimi = null; // 0 = A, 1 = B
+let akilliNedenSecimi = null;
+
+function birimFiyat(urun){ return urun.fiyat / urun.miktar; }
+
+function akilliGoreveGit(sira){
+  akilliSira = sira;
+  akilliUrunSecimi = null;
+  akilliNedenSecimi = null;
+  akilliCiz();
+}
+
+function akilliCiz(){
+  const tamamlanan = v.tamamlananAkilliGorevler;
+  $("akilliIlerleme").innerHTML = ilerlemeHTML(tamamlanan.length, AKILLI_GOREVLER.length, true, `${tamamlanan.length}/${AKILLI_GOREVLER.length} görev tamamlandı`);
+  $("akilliSekmeler").innerHTML = AKILLI_GOREVLER.map((g, i) =>
+    `<button class="sekme ${i === akilliSira ? "secili" : ""}" onclick="akilliGoreveGit(${i})">${tamamlanan.includes(g.id) ? "✅" : g.emoji} ${i + 1}</button>`).join("");
+
+  const g = AKILLI_GOREVLER[akilliSira];
+  const harfler = ["A", "B"];
+  let html = `
+    <div class="kart">
+      <div class="satir-arasi"><span class="rozet">Görev ${akilliSira + 1} / ${AKILLI_GOREVLER.length}</span>
+      ${tamamlanan.includes(g.id) ? '<span class="rozet yesil">✔ Puanı alındı</span>' : `<span class="rozet sari">+${g.puan} puan</span>`}</div>
+      <p class="soru-metni" style="margin-top:10px">${g.soru}</p>
+      <div class="karsilastir">
+        ${g.secenekler.map((u, i) => `
+          <div class="secenek-kart ${akilliUrunSecimi === i ? "secildi" : ""}">
+            <span class="harf">${harfler[i]}</span>
+            <div class="ikon">${u.emoji}</div>
+            <div><b>${u.miktar} ${u.birim}</b></div>
+            <div class="fiyat">${tl(u.fiyat)}</div>
+            <button class="btn btn-kucuk" style="width:100%;margin-top:8px" ${akilliUrunSecimi !== null ? "disabled" : ""} onclick="akilliUrunSec(${i})">${akilliUrunSecimi === i ? "✔ Seçildi" : "Bunu Seçiyorum"}</button>
+          </div>`).join("")}
+      </div>
+    </div>`;
+
+  // Ürün seçildiyse "neden" sorusunu göster
+  if (akilliUrunSecimi !== null){
+    html += `
+      <div class="kart" id="akilliNedenKart">
+        <h3>🤔 Neden bu ürünü seçtin?</h3>
+        ${NEDENLER.map((n, i) => `<button class="neden-btn ${akilliNedenSecimi === i ? "secildi" : ""}" ${akilliNedenSecimi !== null ? "disabled" : ""} onclick="akilliNedenSec(${i})">${akilliNedenSecimi === i ? "🔘" : "⚪"} ${n}</button>`).join("")}
+      </div>`;
+  }
+
+  // İkisi de seçildiyse sonucu göster
+  if (akilliUrunSecimi !== null && akilliNedenSecimi !== null){
+    html += akilliSonucHTML(g);
+  }
+
+  html += `
+    <div class="iki-buton">
+      <button class="btn btn-cizgi" ${akilliSira === 0 ? "disabled" : ""} onclick="akilliGoreveGit(${akilliSira - 1})">◀ Önceki</button>
+      <button class="btn btn-cizgi" ${akilliSira === AKILLI_GOREVLER.length - 1 ? "disabled" : ""} onclick="akilliGoreveGit(${akilliSira + 1})">Sonraki ▶</button>
+    </div>`;
+  $("akilliIcerik").innerHTML = html;
+}
+
+function akilliUrunSec(i){
+  if (akilliUrunSecimi !== null) return;
+  akilliUrunSecimi = i;
+  akilliCiz();
+  $("akilliNedenKart").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function akilliNedenSec(i){
+  if (akilliNedenSecimi !== null) return;
+  akilliNedenSecimi = i;
+  const g = AKILLI_GOREVLER[akilliSira];
+  const [a, b] = g.secenekler;
+  const dogruUrun = birimFiyat(a) <= birimFiyat(b) ? 0 : 1;
+  const tamDogru = akilliUrunSecimi === dogruUrun && akilliNedenSecimi === g.dogruNeden;
+
+  if (tamDogru){
+    if (!v.tamamlananAkilliGorevler.includes(g.id)){
+      v.tamamlananAkilliGorevler.push(g.id);
+      harclikEkle(HARCLIK_AKILLI);
+      puanEkle(g.puan);
+      konfeti();
+      bildirim(`Süper dedektif! +${g.puan} puan ve +${HARCLIK_AKILLI} TL harçlık! 🎉`, "basari");
+    } else {
+      bildirim("Doğru! Bu görevin puanını daha önce almıştın. 👍", "basari");
+    }
+  } else {
+    bildirim("Bir daha düşün! Birim fiyatları karşılaştıralım. 🔍", "hata");
+  }
+  hepsiniKaydet();
+  akilliCiz();
+  const sonuc = $("akilliSonuc");
+  if (sonuc) sonuc.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function akilliSonucHTML(g){
+  const harfler = ["A", "B"];
+  const birimler = g.secenekler.map(birimFiyat);
+  const dogruUrun = birimler[0] <= birimler[1] ? 0 : 1;
+  const urunDogru = akilliUrunSecimi === dogruUrun;
+  const nedenDogru = akilliNedenSecimi === g.dogruNeden;
+
+  let baslik, sinif;
+  if (urunDogru && nedenDogru){ baslik = "Harika! Hem doğru ürünü hem doğru nedeni seçtin. 🎉"; sinif = "iyi"; }
+  else if (urunDogru){ baslik = `Doğru ürünü seçtin, ama asıl neden "birim fiyatı daha uygun olduğu için" olmalıydı. 🤏`; sinif = "bilgi"; }
+  else { baslik = `Bu sefer ${harfler[dogruUrun]} ürünü daha avantajlıydı. 🔍`; sinif = "kotu"; }
+
+  return `
+    <div class="kart" id="akilliSonuc">
+      <div class="geri-bildirim ${sinif}" style="margin-top:0"><b>${baslik}</b>${g.aciklama}</div>
+      <table class="birim-tablo">
+        <tr><th>Ürün</th><th>Hesap</th><th>Birim fiyat</th></tr>
+        ${g.secenekler.map((u, i) => `
+          <tr class="${i === dogruUrun ? "kazanan" : ""}">
+            <td>${harfler[i]} ${u.emoji}</td>
+            <td>${u.fiyat} ÷ ${u.miktar}</td>
+            <td>${tl(birimler[i])} ${i === dogruUrun ? "🏆" : ""}</td>
+          </tr>`).join("")}
+      </table>
+      <div class="geri-bildirim bilgi"><b>💡 Unutma!</b>Sadece toplam fiyata bakma. Birim fiyatı (fiyat ÷ miktar) ve gerçekten ne kadar ihtiyacın olduğunu karşılaştır.</div>
+      ${!(urunDogru && nedenDogru) ? `<button class="btn btn-sari" style="margin-top:12px" onclick="akilliGoreveGit(${akilliSira})">🔁 Tekrar Dene</button>` : ""}
+    </div>`;
+}
+
+/* ---------- 12) TASARRUF HEDEFİM ---------- */
+let taslakHedef = null; // seçilen ama henüz kaydedilmemiş hedef türü
+
+function agacAsamasi(){
+  if (v.birikim >= v.hedef) return { emoji:"🌳✨", ad:"Hedefine ulaştın!", boyut:96 };
+  if (v.birikim >= 200) return { emoji:"🌳", ad:"Büyüyen ağaç", boyut:88 };
+  if (v.birikim >= 100) return { emoji:"🌿", ad:"Fidan", boyut:76 };
+  if (v.birikim >= 50) return { emoji:"🌱", ad:"İlk adım", boyut:62 };
+  return { emoji:"🌱", ad:"Tohum", boyut:42 };
+}
+
+function kendiHedefMi(deger){ return !TASARRUF_SECENEKLERI.slice(0, 4).includes(deger); }
+
+function tasarrufCiz(){
+  const kayitliKendi = kendiHedefMi(v.secilenTasarrufHedefi);
+  if (taslakHedef === null) taslakHedef = kayitliKendi ? "⭐ Kendi hedefim" : v.secilenTasarrufHedefi;
+  const kendiAdi = kayitliKendi ? v.secilenTasarrufHedefi.replace(/^⭐\s*/, "") : "";
+  const ulasti = v.birikim >= v.hedef;
+  const kalan = Math.max(0, v.hedef - v.birikim);
+  const agac = agacAsamasi();
+
+  let html = `
+    <div class="kart ortala">
+      <div class="kucuk">Hedefin</div>
+      <h3>${guvenli(v.secilenTasarrufHedefi)} · ${tl(v.hedef)}</h3>
+      <div class="agac-kutu"><div class="agac" style="font-size:${agac.boyut}px">${agac.emoji}</div><div class="agac-ad">${agac.ad}</div></div>
+      ${ilerlemeHTML(v.birikim, v.hedef, true, `${tl(v.birikim)} / ${tl(v.hedef)} · %${v.hedef > 0 ? Math.min(100, Math.round(v.birikim / v.hedef * 100)) : 0}`)}
+      <div class="toplam-sira">
+        <div>🐷 Birikim<b>${tl(v.birikim)}</b></div>
+        <div>🎯 Kalan<b>${tl(kalan)}</b></div>
+        <div>💰 Cüzdan<b>${tl(v.bakiye)}</b></div>
+      </div>
+    </div>`;
+
+  if (ulasti){
+    html += `
+      <div class="kart kutlama-kart">
+        <div class="buyuk-emoji">🎉</div>
+        <h3>Tebrikler! Tasarruf hedefine ulaştın!</h3>
+        <p>Biriktirdiğin parayla <b>${guvenli(v.secilenTasarrufHedefi)}</b> hedefini almış sayılırsın. Şimdi yeni bir hedef belirleyebilirsin.</p>
+        <button class="btn btn-sari" style="margin-top:12px" onclick="yeniHedefBelirle()">🎯 Yeni Hedef Belirle</button>
+      </div>`;
+  } else {
+    html += `
+      <div class="kart">
+        <h3>➕ Birikim Ekle</h3>
+        <p class="kucuk">Cüzdanındaki paradan kumbarana para at. İlk birikiminde +${TASARRUF_ODUL_PUANI} puan!</p>
+        <input class="alan" id="birikimMiktar" type="number" inputmode="numeric" min="1" step="1" placeholder="Kaç TL biriktireceksin?" style="margin-top:10px">
+        <div class="hizli-tutarlar">
+          <button class="btn btn-cizgi btn-kucuk" onclick="$('birikimMiktar').value=10">10 TL</button>
+          <button class="btn btn-cizgi btn-kucuk" onclick="$('birikimMiktar').value=20">20 TL</button>
+          <button class="btn btn-cizgi btn-kucuk" onclick="$('birikimMiktar').value=50">50 TL</button>
+        </div>
+        <button class="btn btn-yesil" style="margin-top:10px" onclick="birikimEkle()">🐷 Birikim Ekle</button>
+      </div>`;
+  }
+
+  html += `
+    <div class="kart">
+      <h3>🎯 Hedefini Değiştir</h3>
+      <div class="secim-chipleri">
+        ${TASARRUF_SECENEKLERI.map(s => `<button class="secim-chip ${taslakHedef === s ? "secili" : ""}" onclick="hedefTuruSec('${s}')">${s}</button>`).join("")}
+      </div>
+      <div id="kendiHedefAlani" style="display:${taslakHedef === "⭐ Kendi hedefim" ? "block" : "none"}">
+        <label class="etiket" for="kendiHedefAdi">Hedefinin adı</label>
+        <input class="alan" id="kendiHedefAdi" maxlength="25" placeholder="Örneğin: Bisiklet" value="${guvenli(kendiAdi)}">
+      </div>
+      <label class="etiket" for="hedefTutar">Hedef tutarı (TL)</label>
+      <input class="alan" id="hedefTutar" type="number" inputmode="numeric" min="1" step="1" value="${v.hedef}">
+      <button class="btn btn-lacivert" style="margin-top:10px" onclick="hedefKaydet()">💾 Hedefi Kaydet</button>
+    </div>`;
+  $("tasarrufIcerik").innerHTML = html;
+}
+
+function hedefTuruSec(secim){
+  taslakHedef = secim;
+  document.querySelectorAll(".secim-chip").forEach(b => b.classList.toggle("secili", b.textContent === secim));
+  $("kendiHedefAlani").style.display = secim === "⭐ Kendi hedefim" ? "block" : "none";
+}
+
+function hedefKaydet(){
+  const hamTutar = $("hedefTutar").value.trim();
+  const tutar = Number(hamTutar);
+  if (hamTutar === ""){ bildirim("Hedef tutarını boş bırakma. Bir sayı yaz. ✍️", "hata"); return; }
+  if (!Number.isFinite(tutar) || tutar <= 0){ bildirim("Hedef tutarı 0'dan büyük olmalı.", "hata"); return; }
+  if (!Number.isInteger(tutar)){ bildirim("Lütfen tam sayı yaz (kuruş kullanmıyoruz).", "hata"); return; }
+  if (tutar > 100000){ bildirim("Bu hedef çok büyük! 100.000 TL'den küçük bir hedef seç.", "hata"); return; }
+  if (v.birikim > 0 && tutar <= v.birikim){
+    bildirim(v.birikim >= v.hedef
+      ? "Önce \"Yeni Hedef Belirle\" butonuna bas, sonra yeni tutarı yaz."
+      : `Hedefin, biriktirdiğin paradan (${tl(v.birikim)}) büyük olmalı.`, "hata"); return;
+  }
+
+  let hedefAdi = taslakHedef;
+  if (taslakHedef === "⭐ Kendi hedefim"){
+    const ad = $("kendiHedefAdi").value.trim();
+    if (ad === ""){ bildirim("Kendi hedefinin adını yazmayı unuttun. ✍️", "hata"); return; }
+    hedefAdi = "⭐ " + ad;
+  }
+  v.secilenTasarrufHedefi = hedefAdi;
+  v.hedef = tutar;
+  hepsiniKaydet();
+  bildirim(`Hedefin kaydedildi: ${hedefAdi} · ${tl(tutar)} 🎯`, "basari");
+  tasarrufCiz();
+  window.scrollTo(0, 0);
+}
+
+function birikimEkle(){
+  const ham = $("birikimMiktar").value.trim();
+  const miktar = Number(ham);
+  if (ham === ""){ bildirim("Lütfen bir miktar yaz. ✍️", "hata"); return; }
+  if (!Number.isFinite(miktar) || miktar <= 0){ bildirim("Miktar 0'dan büyük olmalı.", "hata"); return; }
+  if (!Number.isInteger(miktar)){ bildirim("Lütfen tam sayı yaz (kuruş kullanmıyoruz).", "hata"); return; }
+  if (v.birikim >= v.hedef){ bildirim("Hedefine zaten ulaştın! Yeni bir hedef belirleyebilirsin.", "bilgi"); return; }
+  if (miktar > v.bakiye){ bildirim(`Cüzdanında bu kadar para yok. Bakiyen: ${tl(v.bakiye)}`, "hata"); return; }
+  if (v.birikim + miktar > v.hedef){ bildirim(`Bu miktar hedefini aşıyor. En fazla ${tl(v.hedef - v.birikim)} ekleyebilirsin.`, "hata"); return; }
+
+  v.bakiye -= miktar;
+  v.birikim += miktar;
+  v.toplamBirikimeAyrilan += miktar;
+  let mesaj = `${tl(miktar)} kumbarana eklendi! 🐷`;
+  if (!v.tasarrufOdulAlindi){
+    v.tasarrufOdulAlindi = true;
+    puanEkle(TASARRUF_ODUL_PUANI);
+    mesaj += ` İlk birikimin için +${TASARRUF_ODUL_PUANI} puan!`;
+  }
+  if (v.birikim === v.hedef){
+    v.tamamlananHedefSayisi += 1;
+    konfeti();
+    mesaj = "Tebrikler! Tasarruf hedefine ulaştın! 🎉" + (mesaj.includes("puan") ? ` (+${TASARRUF_ODUL_PUANI} puan)` : "");
+  }
+  hepsiniKaydet();
+  ustBilgileriYenile();
+  bildirim(mesaj, "basari");
+  tasarrufCiz();
+}
+
+function yeniHedefBelirle(){
+  if (v.birikim < v.hedef){ bildirim("Önce mevcut hedefine ulaşmalısın.", "bilgi"); return; }
+  v.birikim = 0;
+  hepsiniKaydet();
+  taslakHedef = null;
+  tasarrufCiz();
+  bildirim("Yeni hedefini seç ve tutarını yaz! 🎯", "bilgi");
+  $("hedefTutar").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+/* ---------- 13) KARAR SENARYOLARI ---------- */
+let senaryoSira = 0;
+let senaryoSecilenler = [];  // seçilen seçeneklerin id'leri
+let senaryoKararVerildi = false;
+
+function senaryoyaGit(sira){
+  senaryoSira = sira;
+  senaryoSecilenler = [];
+  senaryoKararVerildi = false;
+  senaryoCiz();
+}
+
+function senaryoToplam(s){
+  return s.secenekler.filter(x => senaryoSecilenler.includes(x.id)).reduce((t, x) => t + x.fiyat, 0);
+}
+
+function senaryoCiz(){
+  const tamamlanan = v.tamamlananSenaryolar;
+  $("senaryoIlerleme").innerHTML = ilerlemeHTML(tamamlanan.length, SENARYOLAR.length, true, `${tamamlanan.length}/${SENARYOLAR.length} senaryo başarıyla tamamlandı`);
+  $("senaryoSekmeler").innerHTML = SENARYOLAR.map((s, i) =>
+    `<button class="sekme ${i === senaryoSira ? "secili" : ""}" onclick="senaryoyaGit(${i})">${tamamlanan.includes(s.id) ? "✅" : s.emoji} ${i + 1}</button>`).join("");
+
+  const s = SENARYOLAR[senaryoSira];
+  let html = `
+    <div class="kart">
+      <div class="satir-arasi"><h3>${s.emoji} ${s.baslik}</h3>
+      ${tamamlanan.includes(s.id) ? '<span class="rozet yesil">✔ Puanı alındı</span>' : `<span class="rozet sari">+${s.puan} puan</span>`}</div>
+      <div class="hikaye">${s.hikaye}</div>
+      <p><b>💰 Bütçen: ${tl(s.butce)}</b></p>
+      <p class="kucuk">Almak istediklerini işaretle. Bütçeni aşamazsın!</p>
+      ${s.secenekler.map(x => {
+        const secili = senaryoSecilenler.includes(x.id);
+        const etiket = senaryoKararVerildi ? (x.tur === "ihtiyac" ? '<span class="etiket-ihtiyac">ihtiyaç</span>' : '<span class="etiket-istek">istek</span>') : "";
+        return `
+        <label class="secim-satiri ${secili ? "secili" : ""} ${senaryoKararVerildi ? "kilitli" : ""}">
+          <input type="checkbox" ${secili ? "checked" : ""} ${senaryoKararVerildi ? "disabled" : ""} onchange="senaryoSecimDegisti('${x.id}', this)">
+          <span class="ikon">${x.emoji}</span><span>${x.ad}${etiket}</span>
+          <span class="fiyat">${tl(x.fiyat)}</span>
+        </label>`;
+      }).join("")}
+      <div id="senaryoToplamAlan"></div>
+      ${senaryoKararVerildi ? "" : `
+      <div class="iki-buton">
+        <button class="btn btn-cizgi" onclick="senaryoyaGit(${senaryoSira})">🧹 Temizle</button>
+        <button class="btn" onclick="kararVer()">✅ Kararımı Ver</button>
+      </div>`}
+    </div>
+    <div id="senaryoSonucAlan"></div>`;
+  $("senaryoIcerik").innerHTML = html;
+  senaryoToplamYenile();
+  if (senaryoKararVerildi) $("senaryoSonucAlan").innerHTML = senaryoSonucHTML(s);
+}
+
+function senaryoToplamYenile(){
+  const s = SENARYOLAR[senaryoSira];
+  const toplam = senaryoToplam(s);
+  $("senaryoToplamAlan").innerHTML = `
+    <div class="toplam-sira">
+      <div>💰 Bütçe<b>${tl(s.butce)}</b></div>
+      <div>🛒 Toplam<b>${tl(toplam)}</b></div>
+      <div>🪙 Kalan<b>${tl(s.butce - toplam)}</b></div>
+    </div>
+    ${ilerlemeHTML(toplam, s.butce, false)}`;
+}
+
+function senaryoSecimDegisti(id, kutu){
+  const s = SENARYOLAR[senaryoSira];
+  const secenek = s.secenekler.find(x => x.id === id);
+  if (kutu.checked){
+    const yeniToplam = senaryoToplam(s) + secenek.fiyat;
+    if (yeniToplam > s.butce){
+      kutu.checked = false; // bütçeyi aşan seçim engellenir
+      bildirim(`Bütçeni aşıyorsun! ${secenek.ad} için ${tl(yeniToplam - s.butce)} eksik. Başka bir seçimi kaldırmayı düşün.`, "hata");
+      return;
+    }
+    senaryoSecilenler.push(id);
+  } else {
+    senaryoSecilenler = senaryoSecilenler.filter(x => x !== id);
+  }
+  kutu.closest(".secim-satiri").classList.toggle("secili", kutu.checked);
+  senaryoToplamYenile();
+}
+
+function kararVer(){
+  const s = SENARYOLAR[senaryoSira];
+  if (senaryoSecilenler.length === 0){ bildirim("Önce en az bir seçim yapmalısın. ☑️", "hata"); return; }
+  senaryoKararVerildi = true;
+  const ihtiyaclar = s.secenekler.filter(x => x.tur === "ihtiyac");
+  const tumIhtiyaclarSecili = ihtiyaclar.every(x => senaryoSecilenler.includes(x.id));
+
+  if (tumIhtiyaclarSecili){
+    if (!v.tamamlananSenaryolar.includes(s.id)){
+      v.tamamlananSenaryolar.push(s.id);
+      harclikEkle(HARCLIK_SENARYO);
+      puanEkle(s.puan);
+      konfeti();
+      bildirim(`Akıllı karar! +${s.puan} puan ve +${HARCLIK_SENARYO} TL harçlık! 🎉`, "basari");
+    } else {
+      bildirim("Akıllı karar! Bu senaryonun puanını daha önce almıştın. 👍", "basari");
+    }
+  } else {
+    bildirim("Kararını inceleyelim. İhtiyaçlarını unutmuş olabilirsin. 🔍", "hata");
+  }
+  hepsiniKaydet();
+  senaryoCiz();
+  $("senaryoSonucAlan").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function senaryoSonucHTML(s){
+  const secilenler = s.secenekler.filter(x => senaryoSecilenler.includes(x.id));
+  const toplam = senaryoToplam(s);
+  const eksikIhtiyaclar = s.secenekler.filter(x => x.tur === "ihtiyac" && !senaryoSecilenler.includes(x.id));
+  const secilenIstekler = secilenler.filter(x => x.tur === "istek");
+
+  let sinif, baslik, metin;
+  if (eksikIhtiyaclar.length === 0 && secilenIstekler.length === 0){
+    sinif = "iyi"; baslik = "Harika karar! 🌟";
+    metin = `Önce tüm ihtiyaçlarını karşıladın ve ${tl(s.butce - toplam)} artırdın. Bu parayı biriktirebilirsin!`;
+  } else if (eksikIhtiyaclar.length === 0){
+    sinif = "iyi"; baslik = "Güzel karar! 👍";
+    metin = "Önce ihtiyaçlarını karşıladın, kalan parayla da bir isteğini aldın. İhtiyaçları önceliklendirmek çok doğru!";
+  } else if (secilenIstekler.length > 0){
+    sinif = "kotu"; baslik = "Bir daha düşün! 🤔";
+    const istekAdlari = secilenIstekler.map(x => x.ad.toLocaleLowerCase("tr-TR")).join(", ");
+    const eksikler = eksikIhtiyaclar.map(x => `${x.emoji} ${x.ad} (${x.neden})`).join(", ");
+    metin = `${istekAdlari.charAt(0).toLocaleUpperCase("tr-TR") + istekAdlari.slice(1)} seçtin. Ancak öncelikli ihtiyacını karşılamadın: ${eksikler}. Finansal karar verirken ihtiyaçlarını önceliklendirmeyi unutma!`;
+  } else {
+    sinif = "bilgi"; baslik = "Neredeyse oldu! 🔍";
+    metin = `Sadece ihtiyaç seçmen çok iyi, ama şunu unuttun: ${eksikIhtiyaclar.map(x => `${x.emoji} ${x.ad} (${x.neden})`).join(", ")}. Bütçen tüm ihtiyaçlarına yetiyordu!`;
+  }
+
+  return `
+    <div class="kart">
+      <h3>📋 Karar Özeti</h3>
+      <ul class="liste">
+        ${secilenler.map(x => `<li><span>${x.emoji} ${x.ad} ${x.tur === "ihtiyac" ? '<span class="etiket-ihtiyac">ihtiyaç</span>' : '<span class="etiket-istek">istek</span>'}</span><b>${tl(x.fiyat)}</b></li>`).join("")}
+        <li><span><b>Toplam</b></span><b>${tl(toplam)}</b></li>
+        <li><span><b>Kalan</b></span><b>${tl(s.butce - toplam)}</b></li>
+      </ul>
+      <div class="geri-bildirim ${sinif}"><b>${baslik}</b>${metin}</div>
+      <div class="iki-buton">
+        <button class="btn btn-sari" onclick="senaryoyaGit(${senaryoSira})">🔁 Tekrar Dene</button>
+        <button class="btn" ${senaryoSira === SENARYOLAR.length - 1 ? "disabled" : ""} onclick="senaryoyaGit(${senaryoSira + 1})">Sonraki ▶</button>
+      </div>
+    </div>`;
+}
+
+/* ---------- 14) SONUÇLARIM ---------- */
+function istatistikHTML(ikon, baslik, sayi, cubuk){
+  return `<div class="kart"><div class="istatistik"><div class="ikon">${ikon}</div><div class="metin"><div class="kucuk">${baslik}</div><div class="sayi">${sayi}</div></div></div>${cubuk || ""}</div>`;
+}
+
+function sonrakiUnvanBilgisi(){
+  const esikler = [{p:51, ad:"🌿 Finans Uzmanı"}, {p:101, ad:"🌳 Finans Dedektifi"}, {p:151, ad:"🏆 Finans Ustası"}];
+  const sonraki = esikler.find(e => v.puan < e.p);
+  return sonraki ? `Bir sonraki unvan <b>${sonraki.ad}</b> için ${sonraki.p - v.puan} puan kaldı.` : "En yüksek unvana ulaştın! 👑";
+}
+
+function sonuclariCiz(){
+  const maks = maksimumPuan();
+  const tarih = new Date().toLocaleDateString("tr-TR");
+  $("yazdirBaslik").innerHTML = `<h2>🕵️ FİNANS DEDEKTİFLERİ – Sonuç Raporu</h2><p>${guvenli(v.kullaniciAdi)} · ${tarih}</p>`;
+  const G = GOREV_SORULARI.length;
+  $("sonucIcerik").innerHTML = `
+    <div class="kart unvan-kart">
+      <div style="font-size:46px">${v.avatar}</div>
+      <div>${guvenli(v.kullaniciAdi)}</div>
+      <div class="unvan-yazi">${v.kazanilanUnvan}</div>
+      <div style="font-size:14px">${sonrakiUnvanBilgisi()}</div>
+    </div>
+    ${istatistikHTML("⭐", "Toplam puan", `${v.puan} / ${maks}`, ilerlemeHTML(v.puan, maks, false))}
+    ${istatistikHTML("📝", "Çözülen soru", `${v.cozulenSoruSayisi} / ${G}`, ilerlemeHTML(v.cozulenSoruSayisi, G, false))}
+    ${istatistikHTML("✅", "Doğru cevap", `${v.dogruSayisi} / ${G}`, ilerlemeHTML(v.dogruSayisi, G, false))}
+    ${istatistikHTML("🧠", "Tamamlanan ders", `${v.tamamlananDersler.length} / ${DERSLER.length}`, ilerlemeHTML(v.tamamlananDersler.length, DERSLER.length, false))}
+    ${istatistikHTML("🛒", "Akıllı alışveriş görevi", `${v.tamamlananAkilliGorevler.length} / ${AKILLI_GOREVLER.length}`, ilerlemeHTML(v.tamamlananAkilliGorevler.length, AKILLI_GOREVLER.length, false))}
+    ${istatistikHTML("🕵️", "Karar senaryosu", `${v.tamamlananSenaryolar.length} / ${SENARYOLAR.length}`, ilerlemeHTML(v.tamamlananSenaryolar.length, SENARYOLAR.length, false))}
+    ${istatistikHTML("🎮", "Tamamlanan görev seti", v.tamamlananGorevSayisi)}
+    ${istatistikHTML("🛍️", "Alışveriş sayısı", v.alisverisSayisi)}
+    ${istatistikHTML("💸", "Toplam harcama", tl(v.harcama))}
+    ${istatistikHTML("🐷", "Şu anki birikim", `${tl(v.birikim)} / ${tl(v.hedef)}`, ilerlemeHTML(v.birikim, v.hedef, false))}
+    ${istatistikHTML("🎯", "Ulaşılan tasarruf hedefi", v.tamamlananHedefSayisi)}`;
+}
+
+/* ---------- 15) PROFİLİM ---------- */
+function genelIlerleme(){
+  const yapilan = v.tamamlananDersler.length + v.tamamlananSorular.length + v.tamamlananAkilliGorevler.length
+    + v.tamamlananSenaryolar.length + (v.butceOdulAlindi ? 1 : 0) + (v.tasarrufOdulAlindi ? 1 : 0);
+  const toplam = DERSLER.length + GOREV_SORULARI.length + AKILLI_GOREVLER.length + SENARYOLAR.length + 2;
+  return { yapilan, toplam };
+}
+
+function profilCiz(){
+  const ilerleme = genelIlerleme();
+  $("profilIcerik").innerHTML = `
+    <div class="kart ortala">
+      <div class="avatar" style="margin:0 auto;background:var(--acik-mavi)">${v.avatar}</div>
+      <h3 style="margin-top:8px">${guvenli(v.kullaniciAdi)}</h3>
+      <div style="font-weight:900;color:var(--turkuaz)">${v.kazanilanUnvan}</div>
+      <p class="kucuk" style="margin-top:10px">Avatarını seç:</p>
+      <div class="avatar-secim">
+        ${AVATARLAR.map(a => `<button class="${a === v.avatar ? "secili" : ""}" onclick="avatarSec('${a}')" aria-label="Avatar ${a}">${a}</button>`).join("")}
+      </div>
+    </div>
+    <div class="kart">
+      <h3>✏️ Takma adını değiştir</h3>
+      <input class="alan" id="yeniTakmaAd" maxlength="20" value="${guvenli(v.kullaniciAdi)}">
+      <p class="kucuk" style="margin-top:6px">🔒 Gerçek adını, e-postanı veya telefonunu yazma.</p>
+      <button class="btn" style="margin-top:10px" onclick="takmaAdKaydet()">💾 Kaydet</button>
+    </div>
+    <div class="kart">
+      <h3>📊 Genel ilerlemen</h3>
+      ${ilerlemeHTML(ilerleme.yapilan, ilerleme.toplam, true, `${ilerleme.yapilan}/${ilerleme.toplam} etkinlik · %${Math.round(ilerleme.yapilan / ilerleme.toplam * 100)}`)}
+      <div class="bilgi-grid">
+        <div class="bilgi-kart"><div class="ikon">⭐</div>Puan<b>${v.puan}</b></div>
+        <div class="bilgi-kart"><div class="ikon">🎮</div>Tamamlanan görev<b>${v.tamamlananGorevSayisi}</b></div>
+        <div class="bilgi-kart"><div class="ikon">📝</div>Çözülen soru<b>${v.cozulenSoruSayisi}</b></div>
+        <div class="bilgi-kart"><div class="ikon">✅</div>Doğru cevap<b>${v.dogruSayisi}</b></div>
+        <div class="bilgi-kart"><div class="ikon">🐷</div>Birikim<b>${tl(v.birikim)}</b></div>
+        <div class="bilgi-kart"><div class="ikon">💰</div>Bakiye<b>${tl(v.bakiye)}</b></div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>🔄 Yeni Oyuncu</h3>
+      <p class="kucuk">Bu bilgisayarı başka bir öğrenci kullanacaksa tüm ilerlemeyi sıfırla.</p>
+      <button class="btn btn-kirmizi" style="margin-top:10px" onclick="sifirlaSor()">🔄 Yeni Oyuncu / Sıfırla</button>
+    </div>`;
+}
+
+function avatarSec(a){
+  v.avatar = a;
+  hepsiniKaydet();
+  ustBilgileriYenile();
+  profilCiz();
+  bildirim(`Yeni avatarın: ${a}`, "basari");
+}
+
+function takmaAdKaydet(){
+  const ad = $("yeniTakmaAd").value.trim();
+  if (ad === ""){ bildirim("Takma adın boş olamaz. Bir ad yaz. ✍️", "hata"); return; }
+  const hata = takmaAdKontrol(ad);
+  if (hata){ bildirim(hata, "hata"); return; }
+  v.kullaniciAdi = ad;
+  hepsiniKaydet();
+  ustBilgileriYenile();
+  profilCiz();
+  bildirim("Takma adın kaydedildi! ✅", "basari");
+}
+
+function sifirlaSor(){
+  pencereAc(`
+    <div class="buyuk-emoji">⚠️</div>
+    <h3>Her şey sıfırlansın mı?</h3>
+    <p>Puanların, bakiyen, birikimin ve tüm ilerlemen silinecek. Bu işlem geri alınamaz.</p>
+    <div class="iki-buton">
+      <button class="btn btn-cizgi" onclick="pencereKapat()">Vazgeç</button>
+      <button class="btn btn-kirmizi" onclick="sifirla()">Evet, sıfırla</button>
+    </div>`);
+}
+
+function sifirla(){
+  for (const ad in VARSAYILANLAR){ try{ localStorage.removeItem(ON_EK + ad); }catch(e){} }
+  verileriYukle();
+  taslakHedef = null; akilliSira = 0; akilliUrunSecimi = null; akilliNedenSecimi = null;
+  senaryoSira = 0; senaryoSecilenler = []; senaryoKararVerildi = false;
+  pencereKapat();
+  bildirim("Tüm veriler sıfırlandı. Yeni dedektif hoş geldin! 🕵️", "basari");
+  git("hosgeldin");
+}
+
+/* ---------- 16) UYGULAMAYI BAŞLAT ---------- */
+$("perde").addEventListener("click", e => { if (e.target.id === "perde") pencereKapat(); });
+$("takmaAdGiris").addEventListener("keydown", e => { if (e.key === "Enter") baslaTiklandi(); });
+verileriYukle();
+ekranGoster(location.hash.slice(1) || "hosgeldin");
+</script>
+</body>
+</html>
