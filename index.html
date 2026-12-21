@@ -75,6 +75,11 @@ button,input{font-family:inherit}
 .ust-bar h2{font-size:18px;flex:1;line-height:1.2}
 .geri-btn{border:none;background:var(--lacivert);color:#fff;border-radius:12px;padding:10px 12px;font-weight:800;font-size:15px;cursor:pointer}
 .mini-chips{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+/* Türk lirası simgesi: altın renkli sikke. ₺ işaretini SVG ile çizdik, böylece her telefonda aynı görünür */
+.lira{display:inline-flex;align-items:center;justify-content:center;width:1.2em;height:1.2em;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FFE7A3,var(--sari) 60%,#E9B23F);color:var(--lacivert);
+  line-height:1;vertical-align:-.2em;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.lira svg{width:.82em;height:.82em;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:butt;stroke-linejoin:miter}
 .chip{background:var(--beyaz);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700;box-shadow:var(--golge);white-space:nowrap}
 
 /* Rozetler */
@@ -290,7 +295,7 @@ label.etiket{display:block;font-weight:800;margin:12px 0 6px}
     <div class="logo-emoji">🕵️</div>
     <h1 class="buyuk-baslik">FİNANS<br>DEDEKTİFLERİ</h1>
     <p class="slogan">Paranı tanı, bütçeni planla, geleceğini düşün!</p>
-    <div class="emoji-sira" aria-hidden="true"><span>🐷</span><span>💰</span><span>🪙</span><span>🔍</span><span>🕵️</span></div>
+    <div class="emoji-sira" aria-hidden="true"><span>🏺</span><span><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span></span><span>🪙</span><span>🔍</span><span>🕵️</span></div>
     <div id="tekrarMesaj"></div>
     <div class="hosgeldin-kart">
       <label class="etiket" for="takmaAdGiris">Dedektif adın (takma ad)</label>
@@ -313,14 +318,14 @@ label.etiket{display:block;font-weight:800;margin:12px 0 6px}
       </div>
       <div class="profil-degerler">
         <div class="deger-kutu">⭐ Puan<b class="chip-puan">0</b></div>
-        <div class="deger-kutu">💰 Bakiye<b><span class="chip-bakiye">0</span> TL</b></div>
+        <div class="deger-kutu"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> Bakiye<b><span class="chip-bakiye">0</span> TL</b></div>
       </div>
     </div>
 
     <div class="modul-grid">
       <button class="modul m1" onclick="git('ogreniyorum')"><span class="ikon">🧠</span>ÖĞRENİYORUM<span class="alt-yazi" id="altOgren"></span></button>
       <button class="modul m2" onclick="git('gorevler')"><span class="ikon">🎮</span>GÖREVLER<span class="alt-yazi" id="altGorev"></span></button>
-      <button class="modul m3" onclick="git('butcem')"><span class="ikon">💰</span>BÜTÇEM<span class="alt-yazi" id="altButce"></span></button>
+      <button class="modul m3" onclick="git('butcem')"><span class="ikon"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span></span>BÜTÇEM<span class="alt-yazi" id="altButce"></span></button>
       <button class="modul m4" onclick="git('tasarruf')"><span class="ikon">🎯</span>HEDEFİM<span class="alt-yazi" id="altHedef"></span></button>
       <button class="modul m5" onclick="git('akilli')"><span class="ikon">🛒</span>Akıllı Alışveriş<span class="alt-yazi" id="altAkilli"></span></button>
       <button class="modul m6" onclick="git('senaryolar')"><span class="ikon">🕵️</span>Karar Senaryoları<span class="alt-yazi" id="altSenaryo"></span></button>
@@ -334,7 +339,7 @@ label.etiket{display:block;font-weight:800;margin:12px 0 6px}
     <header class="ust-bar">
       <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
       <h2>🧠 Öğreniyorum</h2>
-      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> <b class="chip-bakiye">0</b> TL</span></div>
     </header>
     <div class="kart">
       <h3>📖 Ders ilerlemen</h3>
@@ -349,7 +354,7 @@ label.etiket{display:block;font-weight:800;margin:12px 0 6px}
     <header class="ust-bar">
       <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
       <h2>🎮 İhtiyaç mı, İstek mi?</h2>
-      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> <b class="chip-bakiye">0</b> TL</span></div>
     </header>
     <div id="gorevIcerik"></div>
   </section>
@@ -358,8 +363,8 @@ label.etiket{display:block;font-weight:800;margin:12px 0 6px}
   <section class="ekran" id="ekran-butcem">
     <header class="ust-bar">
       <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
-      <h2>💰 Bütçem</h2>
-      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+      <h2><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> Bütçem</h2>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> <b class="chip-bakiye">0</b> TL</span></div>
     </header>
     <div id="butceBilgi"></div>
     <div class="kart">
@@ -378,7 +383,7 @@ label.etiket{display:block;font-weight:800;margin:12px 0 6px}
     <header class="ust-bar">
       <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
       <h2>🛒 Akıllı Alışveriş</h2>
-      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> <b class="chip-bakiye">0</b> TL</span></div>
     </header>
     <div class="kart ortala">
       <h3>HANGİSİ DAHA AVANTAJLI? 🤔</h3>
@@ -393,7 +398,7 @@ label.etiket{display:block;font-weight:800;margin:12px 0 6px}
     <header class="ust-bar">
       <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
       <h2>🎯 Tasarruf Hedefim</h2>
-      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> <b class="chip-bakiye">0</b> TL</span></div>
     </header>
     <div id="tasarrufIcerik"></div>
   </section>
@@ -403,7 +408,7 @@ label.etiket{display:block;font-weight:800;margin:12px 0 6px}
     <header class="ust-bar">
       <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
       <h2>🕵️ Karar Senaryoları</h2>
-      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> <b class="chip-bakiye">0</b> TL</span></div>
     </header>
     <div class="kart">
       <div id="senaryoIlerleme"></div>
@@ -417,7 +422,7 @@ label.etiket{display:block;font-weight:800;margin:12px 0 6px}
     <header class="ust-bar">
       <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
       <h2>🏆 Sonuçlarım</h2>
-      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> <b class="chip-bakiye">0</b> TL</span></div>
     </header>
     <div class="yazdir-baslik" id="yazdirBaslik"></div>
     <div id="sonucIcerik"></div>
@@ -429,7 +434,7 @@ label.etiket{display:block;font-weight:800;margin:12px 0 6px}
     <header class="ust-bar">
       <button class="geri-btn" onclick="git('anamenu')">← Geri</button>
       <h2>👤 Profilim</h2>
-      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip">💰 <b class="chip-bakiye">0</b> TL</span></div>
+      <div class="mini-chips"><span class="chip">⭐ <b class="chip-puan">0</b></span><span class="chip"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> <b class="chip-bakiye">0</b> TL</span></div>
     </header>
     <div id="profilIcerik"></div>
   </section>
@@ -468,10 +473,10 @@ const DERSLER = [
   { id:"d2", emoji:"📋", baslik:"Bütçe nedir?", puan:5, kategori:"ders",
     aciklama:"Bütçe, elindeki parayı nasıl kullanacağını önceden planlamaktır. Ne kadar paran var, neye ne kadar harcayacaksın, ne kadar biriktireceksin, hepsini bir plana yazarsın.",
     ornek:"Haftalık 100 TL harçlığın var. 40 TL'yi okul yemeğine, 20 TL'yi kırtasiyeye ayırıp 40 TL'yi biriktirmeye karar verirsen bütçe yapmış olursun." },
-  { id:"d3", emoji:"💸", baslik:"Gelir ve gider nedir?", puan:5, kategori:"ders",
+  { id:"d3", emoji:"🧾", baslik:"Gelir ve gider nedir?", puan:5, kategori:"ders",
     aciklama:"Gelir, eline geçen paradır. Gider ise harcadığın paradır. Giderin gelirinden fazla olursa paran yetmez ve borçlanabilirsin.",
     ornek:"Ailenden aldığın harçlık senin gelirindir. Kantinden aldığın tost ise giderindir." },
-  { id:"d4", emoji:"🐷", baslik:"Tasarruf nedir?", puan:5, kategori:"ders",
+  { id:"d4", emoji:"🏺", baslik:"Tasarruf nedir?", puan:5, kategori:"ders",
     aciklama:"Tasarruf, paranı ve kaynaklarını gereksiz yere harcamamak, dikkatli kullanmaktır. Sadece para değil, su ve elektrik de tasarruf edilebilir.",
     ornek:"Kantinde her gün içecek almak yerine evden suluk getirirsen her hafta biraz para tasarruf edersin." },
   { id:"d5", emoji:"🏦", baslik:"Birikim neden önemlidir?", puan:5, kategori:"ders",
@@ -959,8 +964,8 @@ function butceCiz(){
       <div class="bilgi-kart"><div class="ikon">🏁</div>Başlangıç bütçesi<b>${tl(BASLANGIC_BUTCESI)}</b></div>
       <div class="bilgi-kart"><div class="ikon">🎁</div>Kazanılan harçlık<b>+${tl(v.kazanilanHarclik)}</b></div>
       <div class="bilgi-kart"><div class="ikon">🛍️</div>Harcanan<b>−${tl(v.harcama)}</b></div>
-      <div class="bilgi-kart"><div class="ikon">🐷</div>Birikime ayrılan<b>−${tl(v.toplamBirikimeAyrilan)}</b></div>
-      <div class="bilgi-kart genis"><div class="ikon">💰</div>Kalan bakiyen<b>${tl(v.bakiye)}</b></div>
+      <div class="bilgi-kart"><div class="ikon">🏺</div>Birikime ayrılan<b>−${tl(v.toplamBirikimeAyrilan)}</b></div>
+      <div class="bilgi-kart genis"><div class="ikon"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span></div>Kalan bakiyen<b>${tl(v.bakiye)}</b></div>
     </div>
     <div class="formul">${BASLANGIC_BUTCESI} + ${v.kazanilanHarclik} − ${v.harcama} − ${v.toplamBirikimeAyrilan} = ${v.bakiye} TL</div>
     <p class="kucuk ortala" style="margin-top:6px">💡 Paran azaldı mı? Görevleri, akıllı alışverişi ve senaryoları tamamlayarak harçlık kazanabilirsin!</p>`;
@@ -1158,9 +1163,9 @@ function tasarrufCiz(){
       <div class="agac-kutu"><div class="agac" style="font-size:${agac.boyut}px">${agac.emoji}</div><div class="agac-ad">${agac.ad}</div></div>
       ${ilerlemeHTML(v.birikim, v.hedef, true, `${tl(v.birikim)} / ${tl(v.hedef)} · %${v.hedef > 0 ? Math.min(100, Math.round(v.birikim / v.hedef * 100)) : 0}`)}
       <div class="toplam-sira">
-        <div>🐷 Birikim<b>${tl(v.birikim)}</b></div>
+        <div>🏺 Birikim<b>${tl(v.birikim)}</b></div>
         <div>🎯 Kalan<b>${tl(kalan)}</b></div>
-        <div>💰 Cüzdan<b>${tl(v.bakiye)}</b></div>
+        <div><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> Cüzdan<b>${tl(v.bakiye)}</b></div>
       </div>
     </div>`;
 
@@ -1183,7 +1188,7 @@ function tasarrufCiz(){
           <button class="btn btn-cizgi btn-kucuk" onclick="$('birikimMiktar').value=20">20 TL</button>
           <button class="btn btn-cizgi btn-kucuk" onclick="$('birikimMiktar').value=50">50 TL</button>
         </div>
-        <button class="btn btn-yesil" style="margin-top:10px" onclick="birikimEkle()">🐷 Birikim Ekle</button>
+        <button class="btn btn-yesil" style="margin-top:10px" onclick="birikimEkle()">🏺 Birikim Ekle</button>
       </div>`;
   }
 
@@ -1250,7 +1255,7 @@ function birikimEkle(){
   v.bakiye -= miktar;
   v.birikim += miktar;
   v.toplamBirikimeAyrilan += miktar;
-  let mesaj = `${tl(miktar)} kumbarana eklendi! 🐷`;
+  let mesaj = `${tl(miktar)} kumbarana eklendi! 🏺`;
   if (!v.tasarrufOdulAlindi){
     v.tasarrufOdulAlindi = true;
     puanEkle(TASARRUF_ODUL_PUANI);
@@ -1305,7 +1310,7 @@ function senaryoCiz(){
       <div class="satir-arasi"><h3>${s.emoji} ${s.baslik}</h3>
       ${tamamlanan.includes(s.id) ? '<span class="rozet yesil">✔ Puanı alındı</span>' : `<span class="rozet sari">+${s.puan} puan</span>`}</div>
       <div class="hikaye">${s.hikaye}</div>
-      <p><b>💰 Bütçen: ${tl(s.butce)}</b></p>
+      <p><b><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> Bütçen: ${tl(s.butce)}</b></p>
       <p class="kucuk">Almak istediklerini işaretle. Bütçeni aşamazsın!</p>
       ${s.secenekler.map(x => {
         const secili = senaryoSecilenler.includes(x.id);
@@ -1335,7 +1340,7 @@ function senaryoToplamYenile(){
   const toplam = senaryoToplam(s);
   $("senaryoToplamAlan").innerHTML = `
     <div class="toplam-sira">
-      <div>💰 Bütçe<b>${tl(s.butce)}</b></div>
+      <div><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span> Bütçe<b>${tl(s.butce)}</b></div>
       <div>🛒 Toplam<b>${tl(toplam)}</b></div>
       <div>🪙 Kalan<b>${tl(s.butce - toplam)}</b></div>
     </div>
@@ -1455,8 +1460,8 @@ function sonuclariCiz(){
     ${istatistikHTML("🕵️", "Karar senaryosu", `${v.tamamlananSenaryolar.length} / ${SENARYOLAR.length}`, ilerlemeHTML(v.tamamlananSenaryolar.length, SENARYOLAR.length, false))}
     ${istatistikHTML("🎮", "Tamamlanan görev seti", v.tamamlananGorevSayisi)}
     ${istatistikHTML("🛍️", "Alışveriş sayısı", v.alisverisSayisi)}
-    ${istatistikHTML("💸", "Toplam harcama", tl(v.harcama))}
-    ${istatistikHTML("🐷", "Şu anki birikim", `${tl(v.birikim)} / ${tl(v.hedef)}`, ilerlemeHTML(v.birikim, v.hedef, false))}
+    ${istatistikHTML("🧾", "Toplam harcama", tl(v.harcama))}
+    ${istatistikHTML("🏺", "Şu anki birikim", `${tl(v.birikim)} / ${tl(v.hedef)}`, ilerlemeHTML(v.birikim, v.hedef, false))}
     ${istatistikHTML("🎯", "Ulaşılan tasarruf hedefi", v.tamamlananHedefSayisi)}`;
 }
 
@@ -1494,8 +1499,8 @@ function profilCiz(){
         <div class="bilgi-kart"><div class="ikon">🎮</div>Tamamlanan görev<b>${v.tamamlananGorevSayisi}</b></div>
         <div class="bilgi-kart"><div class="ikon">📝</div>Çözülen soru<b>${v.cozulenSoruSayisi}</b></div>
         <div class="bilgi-kart"><div class="ikon">✅</div>Doğru cevap<b>${v.dogruSayisi}</b></div>
-        <div class="bilgi-kart"><div class="ikon">🐷</div>Birikim<b>${tl(v.birikim)}</b></div>
-        <div class="bilgi-kart"><div class="ikon">💰</div>Bakiye<b>${tl(v.bakiye)}</b></div>
+        <div class="bilgi-kart"><div class="ikon">🏺</div>Birikim<b>${tl(v.birikim)}</b></div>
+        <div class="bilgi-kart"><div class="ikon"><span class="lira" aria-label="TL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5V21H10.5C15 21 18.5 17.8 18.5 12.6M5 10.4L13.4 7.3M5 14.5L13.4 11.4"/></svg></span></div>Bakiye<b>${tl(v.bakiye)}</b></div>
       </div>
     </div>
     <div class="kart">
